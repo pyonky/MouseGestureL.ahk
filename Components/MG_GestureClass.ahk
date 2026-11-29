@@ -388,7 +388,7 @@ class GestureClass
 			this._nowX := this._prevX := MG_X
 			this._nowY := this._prevY := MG_Y
 			this.hints.Reset()
-			this.trail.Reset(MG_X, MG_Y)
+			this.trail.Reset(MG_X, MG_Y, btnName)
 			this.log.Reset()
 
 			if (MG_IsIgnoredTarget()) {

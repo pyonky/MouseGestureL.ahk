@@ -17,6 +17,7 @@ class TrailSettings
 		this._bEnable			:= MG_ShowTrail
 		this._bOverlayWindow	:= MG_DrawTrailWnd
 		this._lineColor			:= MG_TrailColor
+		this._lineColorMap		:= MG_TrailColors ?? Map()	; trigger name -> RRGGBB
 		this._lineWidth			:= MG_TrailWidth
 		this._lineTransparency	:= MG_TrailTranspcy
 		this._startDistance		:= MG_TrailStartMove
@@ -33,7 +34,9 @@ class GestureTrailClass extends GestureDisplayBase
 		this._bDrawn		:= false			; MG_TrailDrawn
 		this._bPaused		:= false
 		this._trailWnd		:= ""				; MGW_Trail
-		this._lineColorRef	:= 0				; MG_TrailColor2
+		this._lineColorRef	:= 0				; MG_TrailColor2 (color of the current gesture)
+		this._defColorRef	:= 0				; MG_TrailColor2
+		this._triggerColorRefs := Map()			; trigger name -> COLORREF
 		this._transColor	:= ""				; MG_TrailTransClr
 		this._transColorRef	:= 0				; MG_TrailTransClr2
 		this._startX		:= 0				; MG_X
@@ -50,8 +53,11 @@ class GestureTrailClass extends GestureDisplayBase
 	_Initialize()
 	{
 		this._bDrawn := false
-		this._lineColorRef := this._MakeColorRef(this.opt._lineColor)
-		this._transColor := this._MakeTransColorStr(this.opt._lineColor)
+		this._defColorRef := this._lineColorRef := this._MakeColorRef(this.opt._lineColor)
+		for trigger, color in this.opt._lineColorMap {
+			this._triggerColorRefs[trigger] := this._MakeColorRef(color)
+		}
+		this._transColor := this._MakeTrailTransColor()
 		this._transColorRef := this._MakeColorRef(this._transColor)
 		if (!this.opt._bOverlayWindow) {
 			return
@@ -67,6 +73,23 @@ class GestureTrailClass extends GestureDisplayBase
 		WinSetTransColor(opt, this._trailWnd)
 		this._trailWnd.Show("x" x " y" y " w" w " h" h " NA")
 		WinMoveBottom(this._trailWnd)
+	}
+
+	; The overlay window makes one color transparent, so that color must differ
+	; from the default line color and from every individual trigger color.
+	_MakeTrailTransColor()
+	{
+		lineColors := Map()
+		lineColors.CaseSense := false
+		lineColors[this.opt._lineColor] := true
+		for trigger, color in this.opt._lineColorMap {
+			lineColors[color] := true
+		}
+		transColor := this._MakeTransColorStr(this.opt._lineColor)
+		while (lineColors.Has(transColor)) {
+			transColor := Format("{:06X}", (Number("0x" transColor) + 1) & 0xFFFFFF)
+		}
+		return transColor
 	}
 
 	ShowWindow() {
@@ -86,9 +109,13 @@ class GestureTrailClass extends GestureDisplayBase
 		return (this._trailWnd && hWnd==this._trailWnd.Hwnd)
 	}
 
-	Reset(x, y)
+	; trigger : Name of the trigger that started the gesture. The trail is drawn in
+	;			its individual color if one is set, otherwise in the default color.
+	Reset(x, y, trigger:="")
 	{
 		if (this.opt._bEnable) {
+			this._lineColorRef := this._triggerColorRefs.Has(trigger)
+								? this._triggerColorRefs[trigger] : this._defColorRef
 			this._startX := this._prevX := x
 			this._startY := this._prevY := y
 			this._rcTrail.left := this._rcTrail.right := x
