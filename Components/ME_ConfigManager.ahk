@@ -1649,11 +1649,12 @@ ME_GestureToIni(ginf)
 ;-------------------------------------------------------------------------------
 ME_ConfigToAhk()
 {
-	global ME_ExDefMap, ME_ExDefStr, ME_GestureFuncs
+	global ME_ExDefMap, ME_ExDefStr, ME_GestureFuncs, ME_GesturePatterns
 
 	ME_ExDefMap := Map()
 	ME_ExDefStr := ""
 	ME_GestureFuncs := []
+	ME_GesturePatterns := Map()
 	ME_EnumTriggers()
 
 	allScript := ";-------------------------------------------------------------------------------`n"
@@ -1900,7 +1901,7 @@ ME_TargetToAhk(tinf)
 ;-------------------------------------------------------------------------------
 ME_GestureToAhk(idxG, ginf)
 {
-	global ME_TargetFuncMap, ME_ExDefMap, ME_GestureFuncs
+	global ME_TargetFuncMap, ME_ExDefMap, ME_GestureFuncs, ME_GesturePatterns
 
 	pats := IsObject(ginf) ? ginf.GetPatterns() : ""
 	if (!IsObject(pats) || pats.Length==0) {
@@ -1910,7 +1911,13 @@ ME_GestureToAhk(idxG, ginf)
 	triggers := Map()
 	headerAct := ""
 	for idx, pat in ginf.GetPatterns() {
-		if (idx == 1) {
+		; When two gestures share a pattern, the first one keeps it, as in v1.
+		; Writing both into the MG_GestureMap literal would let the last one win.
+		if (ME_GesturePatterns.Has(pat)) {
+			continue
+		}
+		ME_GesturePatterns[pat] := true
+		if (headerAct == "") {
 			funcName := "MG_Action" idxG
 			headerAct .= "; " ginf.Name "`n"
 			headerAct .= funcName "(bExecute:=true) {`n"
