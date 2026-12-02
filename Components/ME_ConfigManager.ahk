@@ -1021,7 +1021,9 @@ ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)
 
 ME_SetGlobalConfigVariable(varName, value) {
 	global
-	Config_%varName% := value
+	; Settings removed in v2 (e.g. v1's TrailInterval) have no Config_ variable,
+	; and a dynamic reference cannot create one in AutoHotkey v2. Skip them.
+	try Config_%varName% := value
 }
 
 ;-------------------------------------------------------------------------------
@@ -1201,7 +1203,7 @@ ME_LoadOldUserButtons()
 	}
 	Loop Files, MG_DirUserBtn "*.ahk" {
 		SplitPath(A_LoopFilePath, , , , &btnName)
-		if (!IsObject(ME_mapUserButtons[btnName])) {
+		if (!IsObject(ME_mapUserButtons.Get(btnName, ""))) {
 			type := ""
 			desc := _GetButtonData(A_LoopFilePath, &ahkKey, &type)
 			binf := TriggerClass(btnName, ahkKey, desc, type, true)
