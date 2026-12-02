@@ -1203,8 +1203,8 @@ ME_LoadOldUserButtons()
 	}
 	Loop Files, MG_DirUserBtn "*.ahk" {
 		SplitPath(A_LoopFilePath, , , , &btnName)
-		if (!IsObject(ME_mapUserButtons.Get(btnName, ""))) {
-			type := ""
+		if (!ME_mapUserButtons.Has(btnName)) {
+			type := ahkKey := ""
 			desc := _GetButtonData(A_LoopFilePath, &ahkKey, &type)
 			binf := TriggerClass(btnName, ahkKey, desc, type, true)
 			ME_mapUserButtons[btnName] := binf
