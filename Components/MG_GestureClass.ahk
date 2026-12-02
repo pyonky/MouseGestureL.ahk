@@ -79,6 +79,8 @@ class GestureClass
 		this._btnDownFuncs			:= Map()
 		this._btnUpFuncs			:= Map()
 		this._90degrees				:= MG_GetAngleThreshold(90)
+		this._gatherTick			:= 0				; time of the last GatherMousePosInfo()
+		this._gatherCursorWnd		:= 0				; window under the cursor at that time
 
 		; for Action Functions
 		this._delayedState			:= 0				; MG_TimerMode
@@ -290,17 +292,34 @@ class GestureClass
 		}
 	}
 
-	GatherMousePosInfo()
+	; bReuseRecent : true when called by a trigger handler right after its HotIf
+	;				 function has gathered the information for the same event.
+	;				 The information is kept if it is less than 100 ms old and
+	;				 the cursor is still at the same point on the same window.
+	GatherMousePosInfo(bReuseRecent:=false)
 	{
 		global
-		MG_TickCount := A_TickCount
+		local x, y, hWnd, lParam
 		CoordMode("Mouse", "Screen")
+		if (bReuseRecent && (A_TickCount - this._gatherTick) < 100) {
+			MouseGetPos(&x, &y, &hWnd)
+			if (x == MG_X && y == MG_Y && hWnd == this._gatherCursorWnd) {
+				return
+			}
+		}
+		MG_TickCount := this._gatherTick := A_TickCount
 		MG_X := MG_Y := MG_HWND := MG_HCTL := 0
 		MouseGetPos(&MG_X, &MG_Y, &MG_HWND, &MG_HCTL, 3)
+		this._gatherCursorWnd := MG_HWND
 		if (WinExist(MG_HCTL)) {
-			local lParam := (MG_Y & 0xFFFF)<<16|(MG_X & 0xFFFF)
-			if (SendMessage(0x0084, 0, lParam, , MG_HCTL) == 0xFFFFFFFF) {		; WM_NCHITTEST
-				MouseGetPos(, , , &MG_HCTL, 2)
+			lParam := (MG_Y & 0xFFFF)<<16|(MG_X & 0xFFFF)
+			; WM_NCHITTEST waits for the target's UI thread, and every trigger
+			; press and wheel notch waits for this function. If the application
+			; is busy, give up after 30 ms and keep the control found above.
+			try {
+				if (SendMessage(0x0084, 0, lParam, , MG_HCTL, , , , 30) == 0xFFFFFFFF) {
+					MouseGetPos(, , , &MG_HCTL, 2)
+				}
 			}
 		}
 		MG_Cursor := MG_GetCursor()
@@ -384,7 +403,7 @@ class GestureClass
 			} else {
 				this._currentGesture .= btnName "_"
 			}
-			this.GatherMousePosInfo()
+			this.GatherMousePosInfo(true)
 			this._nowX := this._prevX := MG_X
 			this._nowY := this._prevY := MG_Y
 			this.hints.Reset()
@@ -509,7 +528,7 @@ class GestureClass
 												+ this.opt._doubleClickTimeout
 												+ this._waitNext)))
 			{
-				this.GatherMousePosInfo()
+				this.GatherMousePosInfo(true)
 				if (MG_IsIgnoredTarget()) {
 					this.SendButton(btnName, sendKey)
 				}
