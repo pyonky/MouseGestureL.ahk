@@ -279,6 +279,7 @@ class GestureClass
 	SetActiveAsTarget()
 	{
 		global
+	    this._gatherTick := 0    ; Invalidate cached mouse position information
 		MG_HWND := WinGetID("A")
 		if (WinExist(MG_HWND)) {
 			MG_WClass := WinGetClass()
