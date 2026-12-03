@@ -62,22 +62,28 @@ Existing v1 users can import most gesture sequences and target settings, but som
 
 See [Migrating from MouseGestureL.ahk v1](Docs/MIGRATION.md) for details.
 
+## Original Version
+
+The original MouseGesture2.ahk by **lukewarm**, on which MouseGestureL.ahk is based, is preserved in the [Original](Original/) folder for historical reference.
+
 ## License
 
 MouseGestureL.ahk is distributed under the GNU General Public License.
 
 See `LICENSE` for details.
 
+The original files in the `Original` folder contain no explicit license notice. Their inclusion in this repository does not imply that they are licensed under the GNU General Public License.
+
 The AutoHotkey runtime included in the release package is redistributed under its own license. See `AutoHotkey/license.txt` for the applicable license terms and information about the AutoHotkey source code.
 
 Copyright (C) 2007-2008 lukewarm  
 Copyright (C) 2011-2026 Pyonkichi
 
-The original MouseGestureL.ahk was developed by **lukewarm**. This derived version is developed and maintained by **Pyonkichi**.
+The original MouseGesture2.ahk was developed by **lukewarm**. MouseGestureL.ahk is a derived version developed and maintained by **Pyonkichi**.
 
 ## Acknowledgements
 
-Special thanks to **lukewarm**, the original author of MouseGesture.ahk, for permitting modification and redistribution of the script.
+Special thanks to **lukewarm**, the original author of MouseGesture2.ahk, for permitting modification and redistribution of the script.
 
 Thanks also to **Shirubadappuru** for creating the Japanese and English help documentation.
 
