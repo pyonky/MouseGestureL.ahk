@@ -897,7 +897,7 @@ ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)
 				ME_SetGlobalConfigVariable(key, val)
 			}
 			; [UserButtons] section (<number>=<Name{TAB}AhkKey{TAB}Description{TAB}Type>
-			; (Individual colors of arrow hints)
+			; (User button definitions)
 			else if (sectionName = "UserButtons") {
 				if (RegExMatch(val, "^{\s*(.+?)\t(.*?)\t(.*?)\t(.*?)\s*}$", &part)) {
 					btnName := part[1]
