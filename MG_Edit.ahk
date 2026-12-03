@@ -1118,7 +1118,7 @@ _CreateHintsTab()
 
 	ME_Tab.UseTab(tabHints)
 
-	ME_MainDlg.Add("GroupBox", "y+8 w" ME_InternalWidth " h70 Section", ME_LngGroupBox007)
+	ME_MainDlg.Add("GroupBox", "y+8 w" ME_InternalWidth " h78 Section", ME_LngGroupBox007)
 	ctrl := ME_MainDlg.Add("CheckBox", "xs+12 yp+20 h14", ME_LngCheckBox009)
 	ME_ConfigMap[ctrl] := &Config_UseNavi
 
@@ -1352,12 +1352,12 @@ _CreateHintsTab()
 _CreateTrailTab()
 {
 	global
-	local ctrl, tblText, cx, cy, cw, ch, colorEdit
+	local ctrl, tblText, cx, cy, cw, ch, colorY, colorEdit
 
 	ME_Tab.UseTab(tabTrail)
 
 	; Trail
-	ME_MainDlg.Add("GroupBox", "y+8 w" ME_InternalWidth " h244 Section", ME_LngGroupBox010)
+	ME_MainDlg.Add("GroupBox", "y+8 w" ME_InternalWidth " h204 Section", ME_LngGroupBox010)
 
 	ctrl := ME_MainDlg.Add("CheckBox", "xs+12 yp+20 h14", ME_LngCheckBox012)
 	ctrl.OnEvent("Click", ME_EnableTrailControls)
@@ -1376,6 +1376,7 @@ _CreateTrailTab()
 	ctrl := colorEdit := ME_MainDlg.Add("Edit", "x+0 w58")
 	ME_TrailControls.Push(ctrl)
 	ME_ConfigMap[ctrl] := &Config_TrailColor
+	ctrl.GetPos( , &colorY)
 
 	ctrl := ME_MainDlg.Add("TreeView", "x+1 w20 h20 -Tabstop")
 	ME_TrailControls.Push(ctrl)
@@ -1414,7 +1415,7 @@ _CreateTrailTab()
 	ctrl := ME_MainDlg.Add("UpDown", "Range0-1000 128")
 	ME_TrailControls.Push(ctrl)
 
-	ctrl := ME_MainDlg.Add("Button", "xs+20 y+16 w202 h24", ME_LngButton027)
+	ctrl := ME_MainDlg.Add("Button", "x+20 y" colorY-2 " w202 h24", ME_LngButton027)
 	ctrl.OnEvent("Click", ME_IndividualTrailColorDlg)
 	ME_TrailControls.Push(ctrl)
 
@@ -6048,7 +6049,7 @@ ME_IndividualArrowColorDlg(*)
 ;-------------------------------------------------------------------------------
 ME_IndividualTrailColorDlg(*)
 {
-	ME_IndividualColorDlg(ME_mapTrailColors, ME_LngCapt030, ME_LngListView006, ME_LngText457)
+	ME_IndividualColorDlg(ME_mapTrailColors, ME_LngCapt030, ME_LngListView006, ME_LngText404)
 }
 
 ;-------------------------------------------------------------------------------
