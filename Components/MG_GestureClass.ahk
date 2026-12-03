@@ -185,7 +185,7 @@ class GestureClass
 		}
 	}
 
-	;--- Functions ---
+	;--- Methods ---
 
 	Enable()
 	{
@@ -375,6 +375,10 @@ class GestureClass
 		DllCall("GlobalFree", "Ptr",prc)
 	}
 
+	_HasInputTimedOut() {
+		return (A_TickCount > (this._lastProcessTime + this.opt._doubleClickTimeout + this._waitNext))
+	}
+
 	TriggerDown(btnName, *)
 	{
 		Critical()
@@ -394,10 +398,7 @@ class GestureClass
 		}
 		else if (this._triggerCount == 1) {
 			; Begin to process gesture at first trigger-down
-			if (A_TickCount > (this._lastProcessTime
-							 + this.opt._doubleClickTimeout
-							 + this._waitNext))
-			{
+			if (this._HasInputTimedOut()) {
 				this._currentGesture := btnName "_"
 				this.hints.SaveFirstTrigger(this._currentGesture)
 				this._snapshot := ""
@@ -525,10 +526,7 @@ class GestureClass
 		if (this._bActive && this._bTimedOut) {
 			this.SendButton(btnName, sendKey)
 		} else {
-			if (!this._bActive && (A_TickCount > (this._lastProcessTime
-												+ this.opt._doubleClickTimeout
-												+ this._waitNext)))
-			{
+			if (!this._bActive && this._HasInputTimedOut()) {
 				this.GatherMousePosInfo(true)
 				if (MG_IsIgnoredTarget()) {
 					this.SendButton(btnName, sendKey)
@@ -777,7 +775,7 @@ class GestureClass
 			}
 		}
 		; Hide hints and trail
-		if ((!this._bActive && (A_TickCount>(this._lastProcessTime + this.opt._doubleClickTimeout + this._waitNext)))
+		if ((!this._bActive && this._HasInputTimedOut())
 		||	(this._bActive && this._bTimedOut))
 		{
 			this.hints.Stop(false)

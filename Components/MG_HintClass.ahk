@@ -170,7 +170,7 @@ class GestureHintClass extends GestureDisplayBase
 		}
 	}
 
-	;--- Functions ---
+	;--- Methods ---
 
 	Enable()
 	{
