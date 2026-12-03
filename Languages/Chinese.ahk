@@ -281,6 +281,7 @@ ME_LngCapt026 := "最小化同类窗口"
 ME_LngCapt027 := "关闭同类窗口"
 ME_LngCapt028 := "还原同类窗口"
 ME_LngCapt029 := "排列同类窗口"
+ME_LngCapt030 := "轨迹颜色"
 
 ; Tabs
 ME_LngTab001 := [ "主要", "目标", "手势", "识别", "提示", "轨迹与日志", "其它" ]
@@ -436,6 +437,7 @@ ME_LngText453 := "中止當前手势:"
 ME_LngText454 := "显示手势清單:"
 ME_LngText455 := "提示开关:"
 ME_LngText456 := "高度限制 (0表示不限制):"
+ME_LngText457 := "轨迹颜色:"
 ME_LngText501 := "宽度:"
 ME_LngText502 := "高度:"
 ME_LngText503 := "* 宽度/高度设为0表示使用整个窗口/整个屏幕的宽度或高度。"
@@ -522,6 +524,7 @@ ME_LngButton023 := "从任务列表中选择例外对象"
 ME_LngButton024 := "选择"
 ME_LngButton025 := "MouseGestureL.ahk 用"
 ME_LngButton026 := "MG_Edit.ahk 用"
+ME_LngButton027 := "为不同触发键单独设置轨迹颜色"
 
 ; Items of Drop Down List
 ME_LngDropDown001 := [ "窗口类名", "控件类名", "文件名", "标题", "自定义条件", "匹配其它目标" ]
@@ -550,6 +553,7 @@ ME_LngListView002 := [ "手势", "动作", "" ]
 ME_LngListView003 := [ "目标", "动作", "" ]
 ME_LngListView004 := [ "触发键", "箭头颜色", "" ]
 ME_LngListView005 := [ "标题", "窗口类名", "文件名" ]
+ME_LngListView006 := [ "触发键", "轨迹颜色", "" ]
 
 ; Group Box
 ME_LngGroupBox001 := "手势识别"

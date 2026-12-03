@@ -1357,7 +1357,7 @@ _CreateTrailTab()
 	ME_Tab.UseTab(tabTrail)
 
 	; Trail
-	ME_MainDlg.Add("GroupBox", "y+8 w" ME_InternalWidth " h204 Section", ME_LngGroupBox010)
+	ME_MainDlg.Add("GroupBox", "y+8 w" ME_InternalWidth " h244 Section", ME_LngGroupBox010)
 
 	ctrl := ME_MainDlg.Add("CheckBox", "xs+12 yp+20 h14", ME_LngCheckBox012)
 	ctrl.OnEvent("Click", ME_EnableTrailControls)
@@ -1412,6 +1412,10 @@ _CreateTrailTab()
 	ME_ConfigMap[ctrl] := &Config_TrailStartMove
 
 	ctrl := ME_MainDlg.Add("UpDown", "Range0-1000 128")
+	ME_TrailControls.Push(ctrl)
+
+	ctrl := ME_MainDlg.Add("Button", "xs+20 y+16 w202 h24", ME_LngButton027)
+	ctrl.OnEvent("Click", ME_IndividualTrailColorDlg)
 	ME_TrailControls.Push(ctrl)
 
 	; Log
@@ -6036,11 +6040,31 @@ ME_EnableArrowBGControls(*)
 ;-------------------------------------------------------------------------------
 ME_IndividualArrowColorDlg(*)
 {
-	dlg := ME_CreateDialogBox(ME_LngCapt007)
+	ME_IndividualColorDlg(ME_mapArrowColors, ME_LngCapt007, ME_LngListView004, ME_LngText210)
+}
+
+;-------------------------------------------------------------------------------
+; Set individual colors of gesture trails
+;-------------------------------------------------------------------------------
+ME_IndividualTrailColorDlg(*)
+{
+	ME_IndividualColorDlg(ME_mapTrailColors, ME_LngCapt030, ME_LngListView006, ME_LngText457)
+}
+
+;-------------------------------------------------------------------------------
+; Dialog box to set a color for each trigger
+;	colorMap	: Map of trigger name -> RRGGBB to edit
+;	caption		: Dialog box title
+;	columns		: ListView column titles
+;	colorLabel	: Label of the color edit box
+;-------------------------------------------------------------------------------
+ME_IndividualColorDlg(colorMap, caption, columns, colorLabel)
+{
+	dlg := ME_CreateDialogBox(caption)
 	col1W := 150
 	col2W := 90
 	w1 := col1W + col2W + 22
-	lvColors := dlg.Add("ListView", "x10 y10 w" w1 " h172 Grid Section -Multi NoSortHdr", ME_LngListView004)
+	lvColors := dlg.Add("ListView", "x10 y10 w" w1 " h172 Grid Section -Multi NoSortHdr", columns)
 	lvColors.ModifyCol(1, col1W)
 	lvColors.ModifyCol(2, col2W)
 	lvColors.ModifyCol(3, 0)
@@ -6048,15 +6072,14 @@ ME_IndividualArrowColorDlg(*)
 	lvColors.Opt("-Redraw")
 	lvColors.Delete()
 	for binf in ME_AllButtons {
-		arrowColor := ME_mapArrowColors.Has(binf.Name)
-					? ME_mapArrowColors[binf.Name] : ""
-		lvColors.Add("", binf.Description, arrowColor, binf.Name)
+		btnColor := colorMap.Has(binf.Name) ? colorMap[binf.Name] : ""
+		lvColors.Add("", binf.Description, btnColor, binf.Name)
 	}
 	lvColors.Opt("+Redraw")
 
 	w3:=col2W, w4:=20, m1:=6, m2:=1
 	w2:=w1-w3-m1-m2-w4
-	dlg.Add("Text", "xs y+10 w" w2 " Right", ME_LngText210)
+	dlg.Add("Text", "xs y+10 w" w2 " Right", colorLabel)
 	editColor := dlg.Add("Edit", "x+" m1 " yp-4 w" w3 " Limit6 Disabled")
 	tvColor := dlg.Add("TreeView", "x+" m2 " w" w4 " h20")
 	btnOK := dlg.Add("Button", "x+-168 y+14 w80", ME_LngButton001)
@@ -6064,7 +6087,7 @@ ME_IndividualArrowColorDlg(*)
 
 	lvColors.OnEvent("ItemSelect", _OnTriggerSelect.Bind(editColor, tvColor))
 	editColor.OnEvent("Change", _OnArrowColorChange.Bind(lvColors, tvColor))
-	btnOK.OnEvent("Click", _OnColorOK.Bind(lvColors))
+	btnOK.OnEvent("Click", _OnColorOK.Bind(lvColors, colorMap))
 	MG_RegisterGuiClose(dlg, btnCancel)
 	ME_ColorValueChange(tvColor, editColor)
 
@@ -6086,7 +6109,7 @@ _OnTriggerSelect(edit, tv, guiObj, Info, *)
 	ME_ColorValueChange(tv, edit)
 }
 
-; On arrow color edit change
+; On color edit change
 _OnArrowColorChange(lv, tv, guiObj, Info, *)
 {
 	ME_ColorValueChange(tv, guiObj)
@@ -6096,16 +6119,16 @@ _OnArrowColorChange(lv, tv, guiObj, Info, *)
 }
 
 ; Accepted
-_OnColorOK(lv, guiObj, Info, *)
+_OnColorOK(lv, colorMap, guiObj, Info, *)
 {
 	Loop lv.GetCount() {
-		arrowColor := lv.GetText(A_Index, 2)
+		btnColor := lv.GetText(A_Index, 2)
 		btnName := lv.GetText(A_Index, 3)
-		if (arrowColor != "") {
-			ME_mapArrowColors[btnName] := ME_CorrectColorHex(arrowColor)
+		if (btnColor != "") {
+			colorMap[btnName] := ME_CorrectColorHex(btnColor)
 		}
-		else if (ME_mapArrowColors.Has(btnName)) {
-			ME_mapArrowColors.Delete(btnName)
+		else if (colorMap.Has(btnName)) {
+			colorMap.Delete(btnName)
 		}
 	}
 	Try guiObj.Gui.Destroy()

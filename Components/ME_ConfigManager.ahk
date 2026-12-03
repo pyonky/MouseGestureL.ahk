@@ -451,6 +451,7 @@ ME_InitConfigGlobals()
 	ME_Gestures			:= []
 	ME_ExcActivate		:= []
 	ME_mapArrowColors	:= Map()
+	ME_mapTrailColors	:= Map()
 	ME_mapTargetOrder	:= Map()
 
 	ME_DefTargetName	:= "Default"
@@ -730,7 +731,7 @@ ME_LoadIniFile(iniStr:="")
 ;-------------------------------------------------------------------------------
 ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)
 {
-	global ME_Targets, ME_Gestures, ME_mapUserButtons, ME_mapArrowColors, ME_ExcActivate
+	global ME_Targets, ME_Gestures, ME_mapUserButtons, ME_mapArrowColors, ME_mapTrailColors, ME_ExcActivate
 
 	iniStr .= "`n[EndOfIni]`n"
 	sectionName := ginf := tinf := tinfRet := ""
@@ -771,6 +772,7 @@ ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)
 			||	sectionName = "Settings"
 			||	sectionName = "UserButtons"
 			||	sectionName = "ArrowHintColors"
+			||	sectionName = "TrailColors"
 			||	sectionName = "ActivationExcluded")
 			{
 				; No processing is required.
@@ -911,6 +913,14 @@ ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)
 				if (RegExMatch(val, "^{\s*(.+?)\t(.+?)\s*}$", &part)) {
 					btnName := part[1]
 					ME_mapArrowColors[btnName] := part[2]
+				}
+			}
+			; [TrailColors] section (<number>=<button{TAB}color>
+			; (Individual colors of gesture trails)
+			else if (sectionName = "TrailColors") {
+				if (RegExMatch(val, "^{\s*(.+?)\t(.+?)\s*}$", &part)) {
+					btnName := part[1]
+					ME_mapTrailColors[btnName] := part[2]
 				}
 			}
 			; [ActivationExcluded] section (<number>=<title{TAB}class{TAB}exe>
@@ -1535,6 +1545,17 @@ ME_GeneralSettingsToIni()
 			buf .= cnt++ "={" binf.Name "`t" hexColor "}`n"
 		}
 	}
+	buf .= "`n[TrailColors]`n"
+	cnt := 1
+	for binf in ME_AllButtons {
+		if (!ME_mapTrailColors.Has(binf.Name)) {
+			continue
+		}
+		hexColor := ME_mapTrailColors[binf.Name]
+		if (hexColor != "") {
+			buf .= cnt++ "={" binf.Name "`t" hexColor "}`n"
+		}
+	}
 	buf .= "`n[ActivationExcluded]`n"
 	for idx, ex in ME_ExcActivate {
 		buf .= idx "={" ex.title "`t" ex.class "`t" ex.exe "}`n"
@@ -1794,6 +1815,19 @@ ME_GeneralSettingsToAhk()
 	}
 	tbl := RegExReplace(tbl, "^" indentStr)
 	buf .= "MG_ArrowColors := Map( " tbl " )`n"
+
+	tbl := ""
+	for binf in ME_AllButtons {
+		if (!ME_mapTrailColors.Has(binf.Name)) {
+			continue
+		}
+		hexColor := ME_mapTrailColors[binf.Name]
+		if (hexColor != "") {
+			Join(&tbl, indentStr "`"" binf.Name "`", `"" hexColor "`"")
+		}
+	}
+	tbl := RegExReplace(tbl, "^" indentStr)
+	buf .= "MG_TrailColors := Map( " tbl " )`n"
 
 	buf .= "MG_ExcActivate := ["
 	for idx, ex in ME_ExcActivate {
