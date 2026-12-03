@@ -271,6 +271,7 @@ ME_LngCapt026 := "Minimize all windows of the same class"
 ME_LngCapt027 := "Close all windows of the same class"
 ME_LngCapt028 := "Restore all windows of the same class"
 ME_LngCapt029 := "Tile all windows of the same class"
+ME_LngCapt030 := "Individual Trail Colors"
 
 ; Tabs
 ME_LngTab001 := [ "Main", "Targets", "Gestures", "Recognition", "Hints", "Trail && Log", "Other" ]
@@ -425,6 +426,7 @@ ME_LngText453 := "Abort Current Gesture:"
 ME_LngText454 := "Show Gesture List:"
 ME_LngText455 := "Toggle Gesture Hints:"
 ME_LngText456 := "Height limit (0 = No limit):"
+ME_LngText457 := "Trail color:"
 ME_LngText501 := "Width:"
 ME_LngText502 := "Height:"
 ME_LngText503 := "* 0 for Width or Height means the full window size."
@@ -511,6 +513,7 @@ ME_LngButton023 := "Select from existing windows..."
 ME_LngButton024 := "Select"
 ME_LngButton025 := "for MouseGestureL.ahk"
 ME_LngButton026 := "for MG_Edit.ahk"
+ME_LngButton027 := "Set individual trail colors"
 
 ; Items of Drop Down List
 ME_LngDropDown001 := [ "Window Class", "Control Class", "File Name", "Title", "Custom Condition", "Match Other Targets" ]
@@ -539,6 +542,7 @@ ME_LngListView002 := [ "Gesture", "Action", "" ]
 ME_LngListView003 := [ "Target", "Action", "" ]
 ME_LngListView004 := [ "Trigger", "Color", "" ]
 ME_LngListView005 := [ "Title", "Window Class", "Filename" ]
+ME_LngListView006 := [ "Trigger", "Color", "" ]
 
 ; Group Box
 ME_LngGroupBox001 := "General Settings"
