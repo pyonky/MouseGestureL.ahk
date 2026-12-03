@@ -1072,8 +1072,10 @@ MG_StrComp(haystack, needle, method:=1)
 		return (InStr(haystack, needle) == 1)
 	}
 	else if (method == 4) {
+		; A needle longer than the haystack cannot be its suffix. Check that first:
+		; InStr() rejects 0 as the starting position (v1 accepted it).
 		start := StrLen(haystack) - StrLen(needle) + 1
-		return (InStr(haystack, needle, false, start) == start)
+		return (start >= 1 && InStr(haystack, needle, false, start) == start)
 	}
 	else if (method == 5) {
 		return (RegExMatch(haystack, needle) != 0)
