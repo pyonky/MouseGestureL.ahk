@@ -1925,7 +1925,7 @@ ME_TargetToAhk(tinf)
 	}
 	targetFunc := ME_GetTargetFuncName(tinf)
 	ret := "; " tinf.FullName "`n"
-	ret .= targetFunc " {`n	global`n	return (" buf ")`n}`n"
+	ret .= targetFunc " {`n	return (" buf ")`n}`n"
 	if (tinf!=ME_Targets[1] && tinf.DefActionDisabled) {
 		for binf in ME_AllTriggers {
 			exDef := ME_ExDefMap.Has(binf.Name) ? ME_ExDefMap[binf.Name] : ""
@@ -2051,7 +2051,7 @@ ME_GetTriggerActivationFuncStr()
 		funcName := "MG_IsHookEnabled_" binf.Name
 		ME_IsHookEnabledFuncs[binf.Name] := funcName
 		funcScript := ME_TargetFuncMap[binf.Name]
-		buf .= funcName "(*) {`n`tglobal`n"
+		buf .= funcName "(*) {`n"
 		if (funcScript == "") {
 			buf .= "`treturn (MG_TriggerEnabled(`"" binf.Name "`") && MG_TriggerCount())"
 		}
