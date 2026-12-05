@@ -5338,7 +5338,7 @@ ME_ShowGesturePattern(idxG, idxGP:=0)
 	ME_BGesturePatternUp.Enabled := bEnable
 	ME_BGesturePatternDel.Enabled := bEnable
 	ME_BGesturePatternDown.Enabled := bEnable
-	if (idxGP == 0) {
+	if (idxGP==0 || nPats==0) {
 		return
 	}
 	if (idxGP > nPats) {
