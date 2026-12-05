@@ -456,6 +456,7 @@ ME_InitConfigGlobals()
 
 	ME_DefTargetName	:= "Default"
 	ME_TargetDelim		:= "/"
+	ME_Undefined		:= "<Undefined>"
 
 	; Triggers
 	ME_mapUserButtons := Map()
@@ -999,8 +1000,12 @@ ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)
 			; Gesture entries ( G=<gesture string> )
 			else if (key = "G") {
 				bGes := true
-				if (val!="" && IsObject(ginf)) {
-					ginf.AddPattern(val)
+				if (val!="" && val!=ME_Undefined
+				&&	ME_GestureIndexFromPattern(val)==0)
+				{
+					if (IsObject(ginf)) {
+						ginf.AddPattern(val)
+					}
 				}
 			}
 			; Target name and Actions ( <target name>=<action string> )
@@ -1651,10 +1656,12 @@ ME_GestureToIni(ginf)
 	}
 	iniGestures := "[" ginf.Name "]`n"
 	pats := ginf.GetPatterns()
-	if (IsObject(pats)) {
+	if (IsObject(pats) && pats.Length>0) {
 		for pat in pats {
 			iniGestures .= "G=" pat "`n"
 		}
+	} else {
+		iniGestures .= "G=" ME_Undefined "`n"
 	}
 	targets := ginf.GetTargets()
 	if (IsObject(targets)) {
