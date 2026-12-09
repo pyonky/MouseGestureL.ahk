@@ -604,6 +604,7 @@ ME_LngCheckBox020 := "总是勾住触发键 (默认只在目标程序中勾住�
 ME_LngCheckBox021 := "从默认手势目标中排除"
 ME_LngCheckBox022 := "同方向的连续超长移动视作单个超长移动"
 ME_LngCheckBox023 := "将动作脚本中的变量视为全局变量"
+ME_LngCheckBox024 := "活动窗口"
 ME_LngCheckBox101 := "Shift"
 ME_LngCheckBox102 := "Ctrl"
 ME_LngCheckBox103 := "Alt"
@@ -700,6 +701,7 @@ ME_LngOthers012	 := "前面不匹配"
 ME_LngOthers013	 := "后面不匹配"
 ME_LngOthers014	 := "正则不匹配"
 ME_LngOthers015	 := "<< 其它触发方式 >>"
+ME_LngOthers016  := "[活动窗口] {:}"
 
 ;-------------------------------------------------------------------------------
 ; Preset Items

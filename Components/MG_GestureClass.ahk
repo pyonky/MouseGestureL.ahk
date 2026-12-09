@@ -79,8 +79,13 @@ class GestureClass
 		this._btnDownFuncs			:= Map()
 		this._btnUpFuncs			:= Map()
 		this._90degrees				:= MG_GetAngleThreshold(90)
-		this._gatherTick			:= 0				; time of the last GatherMousePosInfo()
-		this._gatherCursorWnd		:= 0				; window under the cursor at that time
+
+		this._cursorCacheTick		:= 0				; Time of the last cursor information update
+		this._cursorCacheWnd		:= 0				; Window under the cursor
+		this._cursorCacheCtl		:= 0				; Control under the cursor before correction
+		this._activeCacheTick		:= 0				; Time of the last active window information update
+		this._activeCacheWnd		:= 0				; Active window
+		this._activeCacheCtl		:= 0				; Focused control
 
 		; for Action Functions
 		this._delayedState			:= 0				; MG_TimerMode
@@ -191,8 +196,8 @@ class GestureClass
 	{
 		if (!this._bEnabled) {
 			this._bEnabled := true
-			for idx, trigger in this.opt._mainTriggers {
-				this._EnableTrigger(trigger)
+			for btnName in this.opt._mainTriggers {
+				this._EnableTrigger(btnName)
 			}
 		}
 		if (IsObject(this.edges)) {
@@ -239,8 +244,8 @@ class GestureClass
 		}
 		if (this._bEnabled) {
 			this._bEnabled := false
-			for idx, trigger in this.opt._mainTriggers {
-				this._DisableTrigger(trigger)
+			for btnName in this.opt._mainTriggers {
+				this._DisableTrigger(btnName)
 			}
 		}
 		if (IsObject(this.edges)) {
@@ -279,70 +284,137 @@ class GestureClass
 	SetActiveAsTarget()
 	{
 		global
-	    this._gatherTick := 0    ; Invalidate cached mouse position information
-		MG_HWND := WinGetID("A")
-		if (WinExist(MG_HWND)) {
-			MG_WClass := WinGetClass()
-			MG_PID := WinGetPID()
-			MG_Title := WinGetTitle()
-			MG_Exe := MG_GetExeName(MG_HWND)
-		}
-		MG_HCTL := MG_GetFocus()
-		if (WinExist(MG_HCTL)) {
-			MG_CClass := WinGetClass(MG_HCTL)
-		}
+	    this._cursorCacheTick := 0
+		this._GetActiveWindowInfo(false, true)
+		MG_PID := MG_WStyle := MG_ExWStyle := 0
+		this._GetWindowExtraInfo(MG_HWNDA, &MG_PID, &MG_WStyle, &MG_ExWStyle)
 	}
 
 	; bReuseRecent : true when called by a trigger handler right after its HotIf
 	;				 function has gathered the information for the same event.
-	;				 The information is kept if it is less than 100 ms old and
-	;				 the cursor is still at the same point on the same window.
+	;				 Cursor and active window information are cached independently.
+	;				 Cached information is reused if it is less than 100 ms old
+	;				 and the corresponding position and/or window handles
+	;				 remain unchanged.
 	GatherMousePosInfo(bReuseRecent:=false)
 	{
 		global
-		local x, y, hWnd, lParam
+		local bActiveUpdated, bCursorUpdated := false
+			, bActiveAsTarget := this.opt._bActiveWndAsTarget
+
+		if (this._GetCursorPosWindow(bReuseRecent)) {
+			if (!bActiveAsTarget) {
+				MG_WClass := MG_CClass := MG_Title := MG_Exe := ""
+				this._GetWindowInfo(MG_HWND, &MG_WClass, &MG_Title, &MG_Exe)
+				if (WinExist(MG_HCTL)) {
+					MG_CClass := WinGetClass(MG_HCTL)
+					if (MG_CClass = "Button") {
+						this._CorrectDialogControllHandle()
+					}
+				}
+			}
+			MG_Cursor := MG_GetCursor()
+			bCursorUpdated := true
+		}
+
+		bActiveUpdated := this._GetActiveWindowInfo(bReuseRecent, bActiveAsTarget)
+
+		if ((bCursorUpdated && !bActiveAsTarget)
+		||	(bActiveUpdated &&  bActiveAsTarget)) {
+			MG_PID := MG_WStyle := MG_ExWStyle := 0
+			this._GetWindowExtraInfo(MG_HWND, &MG_PID, &MG_WStyle, &MG_ExWStyle)
+		}
+
+		WinExist(MG_HWND)	; Set the last found window for custom conditions.
+	}
+
+	_GetCursorPosWindow(bReuseRecent)
+	{
+		global
+		local x, y, hWnd, hCtl, lParam
+
 		CoordMode("Mouse", "Screen")
-		if (bReuseRecent && (A_TickCount - this._gatherTick) < 100) {
-			MouseGetPos(&x, &y, &hWnd)
-			if (x == MG_X && y == MG_Y && hWnd == this._gatherCursorWnd) {
-				return
+		MouseGetPos(&x, &y, &hWnd, &hCtl, 3)
+		if (bReuseRecent && (A_TickCount - this._cursorCacheTick) < 100) {
+			if (x==MG_X && y==MG_Y && hWnd==this._cursorCacheWnd && hCtl==this._cursorCacheCtl) {
+				return false
 			}
 		}
-		MG_TickCount := this._gatherTick := A_TickCount
-		MG_X := MG_Y := MG_HWND := MG_HCTL := 0
-		MouseGetPos(&MG_X, &MG_Y, &MG_HWND, &MG_HCTL, 3)
-		this._gatherCursorWnd := MG_HWND
-		if (WinExist(MG_HCTL)) {
-			lParam := (MG_Y & 0xFFFF)<<16|(MG_X & 0xFFFF)
+		MG_X := x,	MG_Y := y
+		MG_HWND := this._cursorCacheWnd := hWnd
+		MG_HCTL := this._cursorCacheCtl := hCtl
+		MG_TickCount := this._cursorCacheTick := A_TickCount
+		if (!this.opt._bActiveWndAsTarget && WinExist(hCtl)) {
+			lParam := (y & 0xFFFF)<<16 | (x & 0xFFFF)
 			; WM_NCHITTEST waits for the target's UI thread, and every trigger
 			; press and wheel notch waits for this function. If the application
 			; is busy, give up after 30 ms and keep the control found above.
 			try {
-				if (SendMessage(0x0084, 0, lParam, , MG_HCTL, , , , 30) == 0xFFFFFFFF) {
+				if (SendMessage(0x0084, 0, lParam, , hCtl, , , , 30) == 0xFFFFFFFF) {
 					MouseGetPos(, , , &MG_HCTL, 2)
 				}
 			}
 		}
-		MG_Cursor := MG_GetCursor()
-		if (this.opt._bActiveWndAsTarget) {
-			MG_HWND := WinGetID("A")
-			MG_HCTL := MG_GetFocus()
-		}
-		MG_WClass := MG_CClass := MG_Title := MG_Exe := ""
-		MG_PID := MG_WStyle := MG_ExWStyle := 0
-		if (WinExist(MG_HWND)) {
-			MG_WClass := WinGetClass()
-			MG_Title := WinGetTitle()
-			MG_Exe := MG_GetExeName()
-			MG_PID := WinGetPID()
-			MG_WStyle := WinGetStyle()
-			MG_ExWStyle := WinGetExStyle()
-		}
-		if (WinExist(MG_HCTL)) {
-			MG_CClass := WinGetClass(MG_HCTL)
-			if (MG_CClass = "Button") {
-				this._CorrectDialogControllHandle()
+		return true
+	}
+
+	_GetActiveWindowInfo(bReuseRecent, bActiveAsTarget)
+	{
+		global
+		local bUpdated := this._GetActiveWindow(bReuseRecent)
+
+		if (bUpdated) {
+			MG_WClassA := MG_CClassA := MG_TitleA := MG_ExeA := ""
+			this._GetWindowInfo(MG_HWNDA, &MG_WClassA, &MG_TitleA, &MG_ExeA)
+			if (WinExist(MG_HCTLA)) {
+				MG_CClassA := WinGetClass(MG_HCTLA)
 			}
+		}
+
+		if (bActiveAsTarget) {
+			MG_HWND := MG_HWNDA
+			MG_HCTL := MG_HCTLA
+			MG_WClass := MG_WClassA
+			MG_CClass := MG_CClassA
+			MG_Title := MG_TitleA
+			MG_Exe := MG_ExeA
+		}
+
+		return bUpdated
+	}
+
+	_GetActiveWindow(bReuseRecent)
+	{
+		global
+		local hWnd, hCtl
+
+		MG_GetActiveHandles(&hWnd, &hCtl)
+		if (bReuseRecent && (A_TickCount - this._activeCacheTick) < 100) {
+			if (hWnd==this._activeCacheWnd && hCtl==this._activeCacheCtl) {
+				return false
+			}
+		}
+		MG_HWNDA := this._activeCacheWnd := hWnd
+		MG_HCTLA := this._activeCacheCtl := hCtl
+		this._activeCacheTick := A_TickCount
+		return true
+	}
+
+	_GetWindowInfo(hWnd, &class, &title, &exe)
+	{
+		if (WinExist(hWnd)) {
+			class := WinGetClass(hWnd)
+			title := WinGetTitle(hWnd)
+			exe := MG_GetExeName(hWnd)
+		}
+	}
+
+	_GetWindowExtraInfo(hWnd, &pid, &style, &exStyle)
+	{
+		if (WinExist(hWnd)) {
+			pid := WinGetPID(hWnd)
+			style := WinGetStyle(hWnd)
+			exStyle := WinGetExStyle(hWnd)
 		}
 	}
 
@@ -581,12 +653,12 @@ class GestureClass
 						? this.opt._gestureMap[gestureString] : ""
 			if (actionFunc) {
 				this.hints.PrepareAfterimage(this._currentGesture)
-				dummy := WinExist(MG_HWND)
 				executedCount := this._executedCount++
 				if (bCheckCurrent) {
 					this.log.Update(gestureString)
 				}
 				if (!this.hints.IsHintWindow(MG_HWND) && !this.trail.IsTrailWindow(MG_HWND)) {
+					WinExist(MG_HWND)	; Set the last found window
 					actionFunc()
 				} else {
 					this.WaitNext(0)

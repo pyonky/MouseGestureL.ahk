@@ -589,6 +589,7 @@ ME_LngCheckBox020 := "トリガーボタンを常時フック処理する"
 ME_LngCheckBox021 := "デフォルトジェスチャーを適用しない"
 ME_LngCheckBox022 := "同方向の長距離ストロークを連続認識しない"
 ME_LngCheckBox023 := "アクションスクリプト内の変数をグローバル変数として扱う"
+ME_LngCheckBox024 := "アクティブウィンドウ"
 ME_LngCheckBox101 := "Shift"
 ME_LngCheckBox102 := "Ctrl"
 ME_LngCheckBox103 := "Alt"
@@ -683,6 +684,7 @@ ME_LngOthers012	 := "前方不一致"
 ME_LngOthers013	 := "後方不一致"
 ME_LngOthers014	 := "正規表現不一致"
 ME_LngOthers015  := "<< トリガー操作の追加 >>"
+ME_LngOthers016  := "[アクティブ] {:}"
 
 ;-------------------------------------------------------------------------------
 ; プリセットアイテム

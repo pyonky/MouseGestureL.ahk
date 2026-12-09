@@ -587,7 +587,7 @@ _CreateTargetsTab()
 	ctrl := ME_MainDlg.Add("Text", "Disabled xs+12 yp+18 w" textW, ME_LngText012)
 	ME_Labels.Push(ctrl), ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
 
-	cw := ruleLvW - 91 - textW
+	cw := ruleLvW - 230 - textW
 	ctrl := ME_MainDlg.Add("DropDownList", "Disabled x+8 w" cw, ME_LngDropDown001)
 	ctrl.OnEvent("Change", ME_ERuleValueChange.Bind(true))
 	ctrl.Choose(1)
@@ -598,9 +598,14 @@ _CreateTargetsTab()
 	ctrl.OnEvent("Click", ME_TargetSelector)
 	ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
 
-	; Condition Value
-	ctrl := ME_MainDlg.Add("Text", "Disabled xs+12 y+4 w" textW, ME_LngText013)
+	ctrl := ME_MainDlg.Add("CheckBox", "Disabled x+14 yp+4 h14", ME_LngCheckBox024)
+	ctrl.OnEvent("Click", ME_ERuleValueChange.Bind(true))
 	ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
+	ME_CBActiveWindow := ctrl
+
+	; Condition Value
+	ctrl := ME_MainDlg.Add("Text", "Disabled xs+12 y+8 w" textW, ME_LngText013)
+	ME_Labels.Push(ctrl), ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
 
 	cw := ruleLvW - 51 - textW
 	ctrl := ME_MainDlg.Add("Edit", "Disabled x+8 w" cw)
@@ -615,18 +620,18 @@ _CreateTargetsTab()
 
 	; Matching Method
 	ctrl := ME_MainDlg.Add("Text", "Disabled xs+12 y+4 w" textW, ME_LngText014)
-	ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
+	ME_Labels.Push(ctrl), ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
 	ME_STMatchRule := ctrl
 
 	cw := ruleLvW - 30 - textW
 	ctrl := ME_MainDlg.Add("DropDownList", "Disabled x+8 w" cw, ME_LngDropDown002)
-	ctrl.OnEvent("Change", ME_UpdateRuleCtrlState.Bind(true))
+	ctrl.OnEvent("Change", ME_ERuleValueChange.Bind(true))
 	ctrl.Choose(1)
 	ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
 	ME_DDLMatchRule := ctrl
 
 	ctrl := ME_MainDlg.Add("CheckBox", "Disabled xp+0 y+6 h14", ME_LngCheckBox001)
-	ctrl.OnEvent("Click", ME_UpdateRuleCtrlState.Bind(true))
+	ctrl.OnEvent("Click", ME_ERuleValueChange.Bind(true))
 	ME_VariablePos.Push(ctrl), ME_RuleControls.Push(ctrl)
 	ME_CBNotMatch := ctrl
 
@@ -2059,12 +2064,12 @@ ME_AddCustomConditions()
 	ME_AddCustomCondition("Cursor", ME_LngMenu031, "!MG_IsStandardCursor()")
 
 	ME_AddConditionCategory("WinStat", ME_LngMenu032)
-	ME_AddCustomCondition("WinStat", ME_LngMenu033, "WinGetMinMax()==1")
-	ME_AddCustomCondition("WinStat", ME_LngMenu034, "WinGetMinMax()==0")
-	ME_AddCustomCondition("WinStat", ME_LngMenu035, "WinGetTransparent()<255")
-	ME_AddCustomCondition("WinStat", ME_LngMenu036, "WinGetTransparent()==`"`"")
-	ME_AddCustomCondition("WinStat", ME_LngMenu037, "WinGetExStyle() & 0x08")
-	ME_AddCustomCondition("WinStat", ME_LngMenu038, "!(WinGetExStyle() & 0x08)")
+	ME_AddCustomCondition("WinStat", ME_LngMenu033, "WinGetMinMax(MG_HWND)==1")
+	ME_AddCustomCondition("WinStat", ME_LngMenu034, "WinGetMinMax(MG_HWND)==0")
+	ME_AddCustomCondition("WinStat", ME_LngMenu035, "WinGetTransparent(MG_HWND)<255")
+	ME_AddCustomCondition("WinStat", ME_LngMenu036, "WinGetTransparent(MG_HWND)==`"`"")
+	ME_AddCustomCondition("WinStat", ME_LngMenu037, "MG_ExWStyle & 0x08")
+	ME_AddCustomCondition("WinStat", ME_LngMenu038, "!(MG_ExWStyle & 0x08)")
 
 	ME_AddConditionCategory("KeyStat", ME_LngMenu039)
 	ME_AddCustomCondition("KeyStat", ME_LngMenu040, "GetKeyState(`"Shift`")")
@@ -4040,9 +4045,10 @@ ME_ShowRule(idTV, idxR:=0)
 	ruleValue := IsObject(condition) ? condition.value : ""
 	ME_SetRuleValue(ruleValue, false)
 
-	bInvert := false
-	methodCode := ME_GetMatchingMethod(ruleType, &bInvert)
+	bInvert := bActWnd := false
+	methodCode := ME_GetMatchingMethod(ruleType, &bInvert, &bActWnd)
 	ME_CBNotMatch.Value := bInvert
+	ME_CBActiveWindow.Value := bActWnd
 	ME_DDLMatchRule.Choose(methodCode)
 	ME_UpdateRuleCtrlState()
 }
@@ -4138,12 +4144,14 @@ ME_UpdateRuleCtrlState(bSaveChanges:=false, *)
 {
 	tinf := TTV_TargetInfo()
 	ruleType := ME_MakeRuleTypeStr(ME_DDLRuleType.Value, ME_DDLMatchRule.Value
-														, ME_CBNotMatch.Value)
+								, ME_CBNotMatch.Value, ME_CBActiveWindow.Value)
 	ME_BAddRule.Enabled := (ME_ERuleValue.Value!=""
 						&& !ME_RuleExists(tinf, ruleType, ME_ERuleValue.Value))
 	ME_BUpdateRule.Enabled := false
-	ME_STMatchRule.Enabled := (ME_DDLRuleType.Value < 5)
-	ME_DDLMatchRule.Enabled := (ME_DDLRuleType.Value < 5)
+
+	ME_CBActiveWindow.Enabled := ME_STMatchRule.Enabled
+							  := ME_DDLMatchRule.Enabled
+							  := (ME_DDLRuleType.Value < 5)
 
 	if (ME_TVTarget.GetSelection() && ME_LVRule.GetNext()) {
 		ME_LVRule.Modify(ME_LVRule.GetNext(), , ME_GetConditionUIStr(ruleType))
@@ -4254,7 +4262,7 @@ ME_AddRule(*)
 		return
 	}
 	ruleType := ME_MakeRuleTypeStr(ME_DDLRuleType.Value, ME_DDLMatchRule.Value
-														, ME_CBNotMatch.Value)
+								, ME_CBNotMatch.Value, ME_CBActiveWindow.Value)
 	tinf.AddCondition(ruleType, ME_ERuleValue.Value)
 	ME_EditManager[ME_ERuleValue].Changed := false
 	ME_ShowTarget(ME_TVTarget.GetSelection(), true)
@@ -4275,7 +4283,7 @@ ME_UpdateRule(*)
 		return
 	}
 	ruleType := ME_MakeRuleTypeStr(ME_DDLRuleType.Value, ME_DDLMatchRule.Value
-														, ME_CBNotMatch.Value)
+								, ME_CBNotMatch.Value, ME_CBActiveWindow.Value)
 	tinf.UpdateCondition(idx, ruleType, ME_ERuleValue.Value)
 	ME_EditManager[ME_ERuleValue].Changed := false
 	ME_ShowTarget(ME_TVTarget.GetSelection(), true)
@@ -4674,41 +4682,34 @@ _GetNextTargetInfo(&idCurrent) {
 ; Get the target matching method
 ;														Implemented by Pyonkichi
 ;-------------------------------------------------------------------------------
-ME_GetMatchingMethod(ruleType, &bInvert)
+ME_GetMatchingMethod(ruleType, &bInvert, &bActWnd)
 {
 	methodCode := 1		; Match Exact Word
-	bInvert := false
+	bInvert := bActWnd := false
 
-	len := StrLen(ruleType)
 	pos := InStr(ruleType, "_")
-	if (pos <= 0) {
+	if (pos <= 0 || pos >= StrLen(ruleType)) {
 		return methodCode
 	}
-	if (++pos > len) {
-		return methodCode
-	}
-	opt := SubStr(ruleType, pos, 1)
+	opt := SubStr(ruleType, pos+1)
 
 	; Invert option switch
-	if (opt = "N") {
-		bInvert := true
-		if (++pos > len) {
-			return methodCode
-		}
-		opt := SubStr(ruleType, pos, 1)
-	}
+	bInvert := InStr(opt, "N") ?  true : false
+
+	; Active window option switch
+	bActWnd := InStr(opt, "A") ?  true : false
 
 	; Matching method option switches
-	if (opt = "P") {
+	if (InStr(opt, "P")) {
 		methodCode := 2	; Match Partial Word
 	}
-	else if (opt = "T") {
+	else if (InStr(opt, "T")) {
 		methodCode := 3	; Match Prefix
 	}
-	else if (opt = "B") {
+	else if (InStr(opt, "B")) {
 		methodCode := 4	; Match Suffix
 	}
-	else if (opt = "R") {
+	else if (InStr(opt, "R")) {
 		methodCode := 5	; Regular Expression
 	}
 	return methodCode
@@ -4722,76 +4723,49 @@ ME_GetConditionUIStr(ruleType)
 {
 	idxType := ME_RuleIndexFromTypeStr(ruleType)
 	ruleTypeUI := ME_TargetTypesUI[idxType]
-	matchMethodUI := ME_GetMatchingMethodUIStr(ruleType)
-	if (matchMethodUI != "") {
-		ruleTypeUI .= " (" matchMethodUI ")"
+
+	bInvert := bActWnd := false
+	methodCode := ME_GetMatchingMethod(ruleType, &bInvert, &bActWnd)
+	if (bActWnd) {
+		ruleTypeUI := Format(ME_LngOthers016, ruleTypeUI)
+	}
+
+	methodUI := ""
+	switch (methodCode) {
+		case 1:	methodUI := bInvert ? ME_LngOthers010 : ME_LngOthers005
+		case 2:	methodUI := bInvert ? ME_LngOthers011 : ME_LngOthers006
+		case 3:	methodUI := bInvert ? ME_LngOthers012 : ME_LngOthers007
+		case 4:	methodUI := bInvert ? ME_LngOthers013 : ME_LngOthers008
+		case 5:	methodUI := bInvert ? ME_LngOthers014 : ME_LngOthers009
+	}
+	if (methodUI != "") {
+		ruleTypeUI .= " (" methodUI ")"
 	}
 	return ruleTypeUI
-}
-
-;-------------------------------------------------------------------------------
-; Get the target matching method UI string
-;														Implemented by Pyonkichi
-;-------------------------------------------------------------------------------
-ME_GetMatchingMethodUIStr(ruleType)
-{
-	methodCode := ME_GetMatchingMethod(ruleType, &bInvert)
-	if (!bInvert) {
-		if (methodCode == 1) {
-			ret := ME_LngOthers005
-		} else if (methodCode == 2) {
-			ret := ME_LngOthers006
-		} else if (methodCode == 3) {
-			ret := ME_LngOthers007
-		} else if (methodCode == 4) {
-			ret := ME_LngOthers008
-		} else if (methodCode == 5) {
-			ret := ME_LngOthers009
-		}
-	} else {
-		if (methodCode == 1) {
-			ret := ME_LngOthers010
-		} else if (methodCode == 2) {
-			ret := ME_LngOthers011
-		} else if (methodCode == 3) {
-			ret := ME_LngOthers012
-		} else if (methodCode == 4) {
-			ret := ME_LngOthers013
-		} else if (methodCode == 5) {
-			ret := ME_LngOthers014
-		}
-	}
-	return ret
 }
 
 ;-------------------------------------------------------------------------------
 ; Make a rule type string
 ;														Implemented by Pyonkichi
 ;-------------------------------------------------------------------------------
-ME_MakeRuleTypeStr(idxType, methodCode, bInvert)
+ME_MakeRuleTypeStr(idxType, methodCode, bInvert, bActWnd)
 {
-	ret := ME_TargetTypes[idxType]
-	if (bInvert) {
-		ret .= "_N"
-	}
+	optSw := bInvert ? "N" : ""
+
+	; Type = "WClass" or "CClass" or "Exe" or "Title"
 	if (idxType < 5) {
-		; Type = "WClass" or "CClass" or "Exe" or "Title"
+		optSw .= bActWnd ? "A" : ""
 		switch (methodCode) {
-		  case 2:
-			; Match Partial Word
-			ret .= bInvert ? "P" : "_P"
-		  case 3:
-			; Match Prefix
-			ret .= bInvert ? "T" : "_T"
-		  case 4:
-			; Match Suffix
-			ret .= bInvert ? "B" : "_B"
-		  case 5:
-			; Regular Expression
-			ret .= bInvert ? "R" : "_R"
+		  case 2:	optSw .= "P"	; Match Partial Word
+		  case 3:	optSw .= "T"	; Match Prefix
+		  case 4:	optSw .= "B"	; Match Suffix
+		  case 5:	optSw .= "R"	; Regular Expression
 		}
 	}
-	return ret
+
+	typeStr := ME_TargetTypes[idxType]
+	typeStr .= (optSw != "") ? "_" optSw : ""
+	return typeStr
 }
 
 ;-------------------------------------------------------------------------------
