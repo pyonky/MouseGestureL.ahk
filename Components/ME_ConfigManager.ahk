@@ -514,18 +514,8 @@ ME_InitConfigGlobals()
 					  , "Custom"
 					  , "Include" ]
 
-	ME_TargetRegEx	:= "WClass"
-					. "|WClass_[NPTBR][PTBR]?"
-					. "|CClass"
-					. "|CClass_[NPTBR][PTBR]?"
-					. "|Title"
-					. "|Title_[NPTBR][PTBR]?"
-					. "|Exe"
-					. "|Exe_[NPTBR][PTBR]?"
-					. "|Custom"
-					. "|Custom_N"
-					. "|Include"
-					. "|Include_N"
+	ME_TargetRegEx := "(WClass|CClass|Title|Exe)(_[NAPTBR]{1,3})?"
+					. "|(Custom|Include)(_N)?"
 }
 
 ;-------------------------------------------------------------------------------
@@ -1896,8 +1886,8 @@ ME_TargetToAhk(tinf)
 	if (IsObject(conds)) {
 		for cond in conds {
 			ruleType := cond.type
-			bInvert := false
-			methodCode := ME_GetMatchingMethod(ruleType, &bInvert)
+			bInvert := bActWnd := false
+			methodCode := ME_GetMatchingMethod(ruleType, &bInvert, &bActWnd)
 			invertPrefix := bInvert ? "!" : ""
 			ruleType := RegExReplace(ruleType, "_.+$")
 			if (ruleType = "Custom") {
@@ -1909,11 +1899,14 @@ ME_TargetToAhk(tinf)
 					Join(&buf, invertPrefix "(" ME_GetTargetFuncName(tinfInc) ")", delim)
 				}
 			}
-			else if (methodCode == 1) {
-				Join(&buf, invertPrefix "(MG_" ruleType "=`"" cond.value "`")", delim)
-			}
 			else {
-				Join(&buf, invertPrefix "(MG_StrComp(MG_" ruleType ", `"" cond.value "`", " methodCode "))", delim)
+				ruleType .= bActWnd ? "A" : ""
+				if (methodCode == 1) {
+					Join(&buf, invertPrefix "(MG_" ruleType "=`"" cond.value "`")", delim)
+				}
+				else {
+					Join(&buf, invertPrefix "(MG_StrComp(MG_" ruleType ", `"" cond.value "`", " methodCode "))", delim)
+				}
 			}
 		}
 	}

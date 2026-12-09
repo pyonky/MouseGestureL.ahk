@@ -110,18 +110,18 @@ ME_InitActionTemplates()
 
 	ME_AddActionCategory("Window", ActionType004)
 	ME_AddActionTemplate("Window", ActionName021, "MG_WinActivate()")
-	ME_AddActionTemplate("Window", ActionName022, "WinMinimize()")
-	ME_AddActionTemplate("Window", ActionName023, "WinMaximize()")
-	ME_AddActionTemplate("Window", ActionName024, "WinRestore()")
-	ME_AddActionTemplate("Window", ActionName025, "WinClose()")
+	ME_AddActionTemplate("Window", ActionName022, "WinMinimize(MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName023, "WinMaximize(MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName024, "WinRestore(MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName025, "WinClose(MG_HWND)")
 	ME_AddActionTemplate("Window", ActionName034, "<Dialog>ActMoveWindow")
 	ME_AddActionTemplate("Window", ActionName030, "<Dialog>ActMoveResizeWindow")
-	ME_AddActionTemplate("Window", ActionName026, "WinMoveBottom()")
-	ME_AddActionTemplate("Window", ActionName027, "WinSetAlwaysOnTop(true)")
-	ME_AddActionTemplate("Window", ActionName028, "WinSetAlwaysOnTop(false)")
-	ME_AddActionTemplate("Window", ActionName029, "WinSetAlwaysOnTop(-1)")
-	ME_AddActionTemplate("Window", ActionName031, "WinSetTransparent(%[" ME_LngMessage104 "]%)")
-	ME_AddActionTemplate("Window", ActionName032, "WinSetAlwaysOnTop(`"Off`")")
+	ME_AddActionTemplate("Window", ActionName026, "WinMoveBottom(MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName027, "WinSetAlwaysOnTop(true, MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName028, "WinSetAlwaysOnTop(false, MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName029, "WinSetAlwaysOnTop(-1, MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName031, "WinSetTransparent(%[" ME_LngMessage104 "]%, MG_HWND)")
+	ME_AddActionTemplate("Window", ActionName032, "WinSetTransparent(`"Off`", MG_HWND)")
 	ME_AddActionTemplate("Window", ActionName033, "MG_ActivatePrevWin(%[" ME_LngMessage105 "%<1000>%]%)")
 
 	ME_AddActionCategory("SameClass", ActionType010)
@@ -132,11 +132,11 @@ ME_InitActionTemplates()
 
 	ME_AddActionCategory("Process", ActionType005)
 	ME_AddActionTemplate("Process", ActionName051, "<Dialog>ActFileLaunch")
-	ME_AddActionTemplate("Process", ActionName052, "ProcessClose(WinGetPID())")
+	ME_AddActionTemplate("Process", ActionName052, "ProcessClose(WinGetPID(MG_HWND))")
 
 	ME_AddActionCategory("Application", ActionType006)
 	ME_AddActionTemplate("Application", ActionName061, "<Dialog>ActToolbarCommand")
-	ME_AddActionTemplate("Application", ActionName062, "MenuSelect(,,, %[" ME_LngMessage101 "]%)")
+	ME_AddActionTemplate("Application", ActionName062, "MenuSelect(MG_HWND,,, %[" ME_LngMessage101 "]%)")
 
 	ME_AddActionCategory("Sound", ActionType007)
 	ME_AddActionTemplate("Sound", ActionName071, "SoundSetVolume(`%[" ME_LngMessage106 "]%)")
@@ -1289,7 +1289,7 @@ _OnActPostMessageOK(ctrls, mode, guiObj, Info)
 	wParam := ctrls.wparam.Value
 	lParam := ctrls.lparam.Value
 	actScript := (mode==0 ? "PostMessage" : "SendMessage")
-				. "(" msg ", " wParam ", " lParam ")"
+				. "(" msg ", " wParam ", " lParam ", , MG_HWND)"
 	ME_AddActionScript(actScript)
 	Try guiObj.Gui.Destroy()
 }
@@ -1313,7 +1313,7 @@ _ButtonIDPickerHotkey(*) {
 	SetTimer(_ButtonIDPickerTimer, 0)
 	ToolTip()
 	if (id := _GetTBButtonID()) {
-		ME_AddActionScript("SendMessage(0x0111, " id ", 0)")	; WM_COMMAND
+		ME_AddActionScript("SendMessage(0x0111, " id ", 0, , MG_HWND)")	; WM_COMMAND
 	}
 }
 

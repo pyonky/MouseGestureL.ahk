@@ -686,20 +686,24 @@ MG_CopyLog(*) {
 ;
 ;-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 ;-------------------------------------------------------------------------------
-; Get the handle of control which has focus
+; Get the handles of the active window and the focused control
 ;														Implemented by lukewarm
+;														Modified by Pyonkichi
 ;-------------------------------------------------------------------------------
-MG_GetFocus()
+MG_GetActiveHandles(&hWnd, &hCtrl)
 {
 	static sizeofGUITHREADINFO := 4*2 + A_PtrSize*6 + 4*4
+		 , hwndActive := 4*2
 		 , hwndFocus := 4*2 + A_PtrSize
 
 	gtinf := Buffer(sizeofGUITHREADINFO, 0)
 	NumPut("UInt", sizeofGUITHREADINFO, gtinf)	; cbSize
-	if (DllCall("GetGUIThreadInfo", "UInt",0, "Ptr",gtinf.Ptr, "UInt")) {
-		return NumGet(gtinf, hwndFocus, "Ptr")
+
+	hWnd := hCtrl := 0
+	if (DllCall("GetGUIThreadInfo", "UInt",0, "Ptr",gtinf.Ptr, "Int")) {
+		hWnd := NumGet(gtinf, hwndActive, "Ptr")
+		hCtrl := NumGet(gtinf, hwndFocus, "Ptr")
 	}
-	return 0
 }
 
 ;-------------------------------------------------------------------------------

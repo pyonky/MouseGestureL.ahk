@@ -593,6 +593,7 @@ ME_LngCheckBox020 := "Always hook trigger buttons"
 ME_LngCheckBox021 := "Exclude from default gesture targets"
 ME_LngCheckBox022 := "Do not continuously recognize long strokes in the same direction"
 ME_LngCheckBox023 := "Treat variables in the action script as global"
+ME_LngCheckBox024 := "Active Window"
 ME_LngCheckBox101 := "Shift"
 ME_LngCheckBox102 := "Ctrl"
 ME_LngCheckBox103 := "Alt"
@@ -687,6 +688,7 @@ ME_LngOthers012	 := "No Match Prefix"
 ME_LngOthers013	 := "No Match Suffix"
 ME_LngOthers014	 := "No Match by RegExp."
 ME_LngOthers015  := "<< Add Trigger >>"
+ME_LngOthers016  := "[Active] {:}"
 
 ;-------------------------------------------------------------------------------
 ; Preset Items

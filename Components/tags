@@ -1,0 +1,1196 @@
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(99) : ME_InitGlobals()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(142) : ME_LoadIcons()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(169) : 	DllCall("shell32\ExtractIconExW", "Str",MG_IconFilePath, "Int",1, "Ptr",0
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(182) : ME_LoadConfigurations()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(205) : ME_InitTriggerInfo()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(214) : 	mapButtons		:= Map()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(233) : _RegisterButton(binf, map, &nameList)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(252) : ME_ShowLicenseDlg()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(285) : 	__New(condition, updBtn:="", updFunc:="", addBtn:="", addFunc:="") {  /// class EditManagerClass
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(293) : 		set {  /// class EditManagerClass, Changed
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(296) : 		get {  /// class EditManagerClass, Changed
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(301) : 	ApplyChanges() {  /// class EditManagerClass
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(330) : ME_CreateGui()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(392) : _CreateMainTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(493) : _CreateTargetsTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(715) : _CreateGesturesTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(950) : _CreateRecognitionTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1119) : _CreateHintsTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1357) : _CreateTrailTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1544) : _CreateOthersTab()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1657) : _AddCommonControls()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1705) : ME_OnPaint(wParam, lParam, uMsg, hWnd)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1728) : ME_ShowMainDialog()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1742) : ME_AdjustDialogHeight(bAdjustPos:=false)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1825) : 	gbMap := Map()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1860) : ME_DisplayedTargetNum()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1873) : ME_AdjustTextPos()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1888) : ME_SetConfigToGui()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1899) : ME_SetButtonIcon(ctrlObj, iconIndex, tooltip:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1911) : ME_AssignTooltip(ctrlObj, tooltip)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1942) : ME_ImportFromClipboard(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1957) : ME_SaveExit(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(1979) : _SubmitConfigurations()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2001) : ME_Exit(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2009) : ME_OnExit(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2028) : ME_AddCustomConditions()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2092) : ME_AddConditionCategory(category, title)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2111) : ME_AddCustomCondition(category, title:="", condition:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2134) : _OnCustomConditionMenuSelect(itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2162) : 	__New(mode, rcX:=0, rcY:=0, rcW:=0, rcH:=0, tgX:=0, tgY:=0, tgW:=0, tgH:=0) {  /// class RectRegionClass
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2180) : ME_GetRectRelative() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2186) : ME_GetRectAbsolute() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2196) : ME_GetRectByDrag(rcinf)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2223) : 	ME_RectCaptWnd := Gui("-Caption +ToolWindow +Border +AlwaysOnTop")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2264) : ME_RectSettingsDlg(rcinf)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2285) : 	editH := dlg.Add("Edit", "x+4 yp-4 w62 Section")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2331) : _OnRectChange(ctrls, rcinf, guiObj, Info)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2345) : _OnRectOriginChange(ctrls, rcinf, guiObj, Info)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2375) : _OnRectOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2396) : ME_IsAnyListActive()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2410) : ME_IsHotkeyCtrlActive()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2424) : ME_NewItemKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2438) : ME_DuplicateKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2452) : ME_CopyKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2468) : ME_PasteKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2481) : ME_EnterKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2517) : ME_DeleteKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2548) : ME_MoveFocusFromTTV()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2561) : ME_MoveUpKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2584) : ME_MoveDownKeyPressed()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2613) : ME_CreateDialogBox(caption:="") {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2621) : ME_GetMaxTextWidth(tblText)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2624) : 	dummyGui := Gui()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2643) : ME_SettingSubDlg(dlgFuncStr)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2657) : ME_GetLBItemCount(listboxObj) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2665) : ME_GetLBItemFromPoint(lbObj, wcx, wcy)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2684) : ME_SelectLBItem(lbObj, idx)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2696) : ME_SelectLVItem(lvObj, idx)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2712) : ME_OnListItemSelect(ctrlObj, idx)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2724) : ME_GetSelection(ctrlObj) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2732) : ME_ColorValueChange(tvObj, editObj, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2740) : ME_ApplyChanges() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2748) : ME_EIconFileApply() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2754) : ME_ETargetNameApply(event, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2764) : ME_EGestureNameApply(event, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2778) : ME_SwitchTab(idx, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2790) : ME_TabChanged(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2816) : ME_SetDefaultFocus(tab)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2830) : ME_CorrectColorHex(sourceHex)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2841) : ME_DeleteOwnProps(obj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2852) : ME_GetDesktopHeight() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2868) : ME_ShowAllTargets()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2875) : 	ME_TVTargetMap := Map()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2887) : TTV_AddItem(tinf, tinfParent:="", posID:=0)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2915) : _AddTtvChildren(tinfParent)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2929) : TTV_GetItemEdit() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2937) : TTV_TargetInfo(idTV:=0) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2946) : TTV_IdFromInfo(tinf)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2962) : TTV_SelectItem(idTV)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2974) : TTV_SaveSelection(idTV)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2988) : TTV_GetSelection() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(2996) : TTV_OnItemSelect(guiObj, idTV) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3005) : TTV_OnContextMenu(guiObj, idTV, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3014) : TTV_OnDoubleClick(guiObj, idTV, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3022) : _ToggleMainAndTarget(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3030) : TTV_OnItemRenamed(guiObj, lParam)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3055) : TTV_ToggleFolding(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3071) : ME_SelectTarget(idTV, bSelList:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3100) : ME_ShowTargetTVContextMenu(idTV)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3138) : _AddListContextMenuCommonItems(menuObj, callback)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3152) : _OnTargetListContextMenuSelect(itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3187) : ME_GestureListMenu(bAddGesture:=true, bShow:=false, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3231) : _OnAddGestureMenuSelect(gestureName, itemPos, menuObj) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3236) : _OnChangeGestureMenuSelect(gestureName, itemPos, menuObj) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3240) : _OnNewGestureMenuSelect(itemName, itemPos, menuObj) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3251) : ME_BindTargetToGesture()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3268) : ME_ChangeGesture(idxGestureTo)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3290) : ME_LVMainItemSelect(guiObj, idx, bSelected)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3298) : ME_LVMainContextMenu(guiObj, sel, bRightClick, x, y)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3307) : ME_ApplyLVMainSelectionChange(sel)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3320) : ME_ShowAssignedGestures(idTV:=0, bSelect:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3352) : ME_ActionTitleStr(actScript, option:="") {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3367) : ME_SelectGestureInMainLV()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3370) : 	Loop ME_LVMain.GetCount() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3387) : ME_ShowMainLVContextMenu(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3394) : 		menuObj.Add(ME_LngMenu122, _OnMainLVContextMenuSelect)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3409) : _OnMainLVContextMenuSelect(itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3419) : _OnMainLVCopyAction(targetName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3455) : ME_ReleaseGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3472) : ME_DeleteGestureTarget(aryTargets, idxDelete, bUpdateGui:=true, bExcludeDef:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3505) : ME_UpdateAction(idxGT:=0, name:="", action:="", *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3526) : ME_EActionChange(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3537) : ME_OpenExternalEditor(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3573) : _EnableActionControls(bEnable)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3587) : ME_SetEAction(actScript:="", bSaveChanges:=true) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3598) : ME_ClearActionScript(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3607) : ME_ResetActionButtonState()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3617) : ME_ActionCategoryChanged(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3635) : ME_AddSelectedAction(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3654) : ME_AddActionScript(actScript, actDescription:="", pos:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3685) : ME_ShowTarget(idTV, bKeepIcon:=false)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3746) : ME_AddNewTarget(bSubTarget, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3782) : ME_TargetMoveUp(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3786) : ME_TargetMoveDown(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3790) : _ShiftTarget(moveDir)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3804) : 		idxFrom	:= ME_TargetIndexFromInfo(tinfMove)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3825) : ME_SortTarget(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3862) : ME_DuplicateTarget(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3878) : _DuplicateAssignedGestures(tinfSrc, nameDestTarget)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3898) : _DuplicateChildrenGestures(tinfSrc, nameDestTarget)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3916) : ME_DeleteTarget(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3970) : ME_TargetNameChanged(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(3979) : ME_RenameTarget(newName:="", *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4005) : ME_LVRuleSelect(guiObj, idx, bSelected)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4018) : ME_ShowRule(idTV, idxR:=0)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4060) : ME_SetRuleValue(value:="", bSaveChanges:=true) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4069) : ME_MoveUpRule(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4082) : ME_MoveDownRule(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4095) : _SwapRule(tinf, idx1, idx2) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4112) : ME_DeleteCurrentRule(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4124) : ME_DeleteRule(aryConditions, idx, bUpdateGui:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4143) : ME_UpdateRuleCtrlState(bSaveChanges:=false, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4169) : ME_TargetSelector(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4183) : _TargetPickerTimer(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4187) : _TargetPickerHotkey(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4214) : 		iconFile := MG_GetExeName(hWnd, true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4229) : _OnIncludedTargetSelect(targetName, itemPos, menuObj) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4239) : ME_ERuleValueChange(bSaveChanges, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4249) : ME_ClearRuleValue(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4258) : ME_AddRule(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4277) : ME_UpdateRule(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4297) : ME_AndOrModeChanged(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4309) : ME_DisableDefActionChanged(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4321) : ME_NoInheritanceChanged(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4333) : ME_IconChanged(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4341) : 		size := MG_ScaleToDPI(16)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4359) : ME_BrowseIconFile(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4375) : ME_ApplyIcon(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4386) : 		tinf.ImageListIndex	  := IL_Add(ME_hImageList, MG_CnvVariablesInStr(fileName), idx)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4403) : ME_EnableRuleControls() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4414) : ME_ResetRuleControls()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4430) : ME_TargetFullName(idTV)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4448) : ME_IsTargetNameValid(targetName, idTV)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4477) : ME_TargetCanMoveUp(idTV)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4493) : ME_TargetCanMoveDown(idTV) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4501) : ME_TargetCanCopy(idTV) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4509) : ME_TargetCanDelete(idTV) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4524) : ME_OperateTargetOfGestures(ope, targetName, newName:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4566) : ME_OperateIncludedTarget(ope, targetName, newName:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4576) : _OperateTargetIncludeChildren(tinf, ope, targetName, newName, &targetList)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4606) : _OperateChildTarget(tinfParent, ope, targetName, newName, &targetList)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4622) : ME_TargetListMenu(purpose, callback, bShow:=false)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4668) : _GetFirstTargetInfo(&idCurrent) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4673) : _GetNextTargetInfo(&idCurrent) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4685) : ME_GetMatchingMethod(ruleType, &bInvert, &bActWnd)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4722) : ME_GetConditionUIStr(ruleType)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4751) : ME_MakeRuleTypeStr(idxType, methodCode, bInvert, bActWnd)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4775) : ME_RuleIndexFromTypeStr(ruleType)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4796) : ME_ShowAllGestures()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4811) : ME_OnLBGestureItemSelect(guiObj, Info) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4821) : ME_LBGestureItemSelect(bUpdateMainLV, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4845) : ME_LBGestureContextMenu(guiObj, sel, bRightClick, x, y)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4861) : ME_AddNewGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4883) : ME_SetFocusGestureNameEdit()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4895) : ME_MoveUpGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4906) : ME_MoveDownGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4917) : _SwapGesture(idx1, idx2)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4933) : ME_SortGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4966) : ME_DuplicateGesture(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(4978) : ME_DeleteGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5007) : ME_GestureNameChanged(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5018) : ME_RenameGesture(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5036) : ME_ShowGestureListContextMenu(idx)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5060) : _OnGestureListContextMenuSelect(itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5091) : ME_ShowGesture(idxG)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5155) : _EnableGestureToolButtons(idxG)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5168) : ME_EnableGestureControls()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5180) : ME_ClearGesturePatterns(bDeselect :=true, bClearGui:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5199) : ME_GestureCanMoveUp(idxG) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5207) : ME_GestureCanMoveDown(idxG) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5215) : ME_GestureCanCopy(idxG) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5223) : ME_GestureCanDelete(idxG) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5235) : ME_LBGesturePatternItemSelect(guiObj, Info) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5244) : ME_MoveUpGesturePat(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5253) : ME_MoveDownGesturePat(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5262) : _SwapGesturePattern(idxG, idxGP1, idxGP2)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5287) : ME_DeleteGesturePattern(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5302) : ME_ShowGesturePattern(idxG, idxGP:=0)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5335) : ME_EGestureChange(bSaveChanges:=false, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5379) : ME_AddGesturePattern(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5401) : ME_UpdateGesturePattern(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5420) : ME_GesturePatWarningDlg(gestureSequence)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5452) : ME_SetEGesture(gestureSequence:="", bSaveChanges:=false) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5461) : ME_AppendEGesture(gesture) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5470) : ME_ClearEGesture(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5481) : ME_ShowTriggers(selButton:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5499) : ME_LBButtonsItemSelect(guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5513) : ME_LBButtonsDoubleClick(guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5524) : ME_LBButtonsContextMenu(guiObj, sel, bRightClick, x, y)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5555) : ME_GestureTriggerDown(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5567) : ME_GestureTriggerUp(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5576) : ME_AppendDir1(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5581) : ME_AppendDir2(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5584) : ME_AppendDir3(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5589) : ME_AppendDir4(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5592) : ME_AppendDir6(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5595) : ME_AppendDir7(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5600) : ME_AppendDir8(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5603) : ME_AppendDir9(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5613) : ME_RmoveGestureEnd(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5627) : ME_LBDefActionClick(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5644) : ME_LVPriorityItemSelect(guiObj, idx, bSelected)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5652) : ME_LVPriorityContextMenu(guiObj, sel, bRightClick, x, y) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5656) : ME_ApplyLVPrioritySelectionChange(sel)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5676) : ME_PriorityUp(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5697) : ME_PriorityDown(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5719) : _SwapTargetPriorities(idxG, idxGT1, idxGT2)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5743) : ME_DeleteCurrentAction(*) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5752) : ShowPriorityListContextMenu(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5768) : 	ginf := ME_GestureInfoFromIndex(ME_LBGesture.Value)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5791) : _OnPriorityLVTargetChange(targetName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5811) : ME_SelectAssignedAction(bUpdateMainLV:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5834) : ME_ShowAction(idxG, idxGT, bUpdateMainLV:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5859) : 		Loop ME_LVPriority.GetCount() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5881) : ME_ClearAction(bClearIndex:=true, targetControls:="")
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5908) : ME_EnableDiagonalControls(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5924) : _ConfirmDirectionConverting(bTo8Dir)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5943) : _ConvertDirection(gestureSequence, bTo8Dir)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(5989) : ME_EnableArrowHintControls(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6002) : ME_EnableArrowBGControls(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6016) : ME_IndividualArrowColorDlg(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6024) : ME_IndividualTrailColorDlg(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6036) : ME_IndividualColorDlg(colorMap, caption, columns, colorLabel)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6074) : _OnTriggerSelect(edit, tv, guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6088) : _OnArrowColorChange(lv, tv, guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6097) : _OnColorOK(lv, colorMap, guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6099) : 	Loop lv.GetCount() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6116) : ME_EnableHintMarginControls(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6136) : ME_EnableTrailControls(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6148) : ME_EnableLogControls(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6165) : ME_RegisterStartupDlg(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6167) : 	dlg := ME_CreateDialogBox(ME_LngCapt001)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6205) : ME_CreateStartupShortcut()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6221) : ME_RegisterTaskScheduler(mglPath)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6249) : ME_DeleteStartup(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6270) : ME_EditUserMGL(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6273) : ME_EditUserMGE(guiObj, Info, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6281) : ME_HotkeyChange(targetControl, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6299) : ME_SetEscKeyToHotkey()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6313) : ME_ExcludeFromActivationDlg(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6338) : 	editTitle := dlg.Add("Edit", "Disabled x37  w" col2W)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6362) : _OnActvExLVSelect(ctl, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6380) : _OnActExEditChange(lv, col, guiObj, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6388) : _OnSelectWindows(ctl, guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6401) : _OnActvExDelete(ctl, guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6422) : _OnActvExOK(lv, guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6425) : 	Loop lv.GetCount() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6440) : ME_TaskListDlg(ownerGui, wndInf)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6452) : 	hWnds := WinGetList()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6478) : _OnTaskSelectionOK(lv, wndInf, guiObj, *) {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6488) : ME_IsActivationTarget(hWnd)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6505) : ME_BrowseTextEditor(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6518) : ME_EnableAdjustDlgHeight(guiObj, Info, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6536) : ME_ShowTriggerMenu()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6553) : _AddScreenEdge(aryItems, itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6556) : 		binf := aryItems[itemPos].Clone()
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6577) : ME_EditUserButton(itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6597) : ME_UserButtonDlg(binf)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6599) : 	dlg := ME_CreateDialogBox(ME_LngCapt005)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6632) : 	cbIgnoreModifier.OnEvent("Click", _OnIgnoreModifierCheck.Bind(ctrls))
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6644) : ME_IsValidButton(btnDescription, btnName, ahkKey, editingBtn)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6683) : _OnTriggerEditChange(ctrls, guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6699) : _OnTriggerHelperClick(ctrls, guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6710) : _OnIgnoreModifierCheck(ctrls, guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6724) : _OnTriggerOK(binf, ctrls, result, guiObj, *)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6747) : ME_DeleteButton(*)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6766) : ME_GetSelectedButtonInfo() {
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6782) : ME_CopyTarget(bClipboard:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6809) : ME_CopyGesture(bClipboard:=true)
+d:\programs\mousegesturel.ahk\MG_Edit.ahk(6834) : ME_ImportIniData(iniSource, importPos:="Current")
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(49) : MG_InitGlobals()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(70) : MG_CreateMainWindow()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(77) : MG_OnClose(wParam, lParam, uMsg, hWnd) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(88) : MG_RegisterMenu()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(110) : 		menuPlugins := Menu()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(144) : MG_AddPluginMenu(itemTitle:="", itemCallback:="") {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(152) : MG_CreateObjects()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(198) : MG_StartAbnormalConditionMonitor() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(213) : MG_ToggleEnable(*)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(230) : MG_Enable()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(242) : MG_Disable()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(254) : MG_EditUser(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(262) : MG_OpenPluginsFolder(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(270) : MG_ChooseLanguage(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(278) : MG_ShowAboutDlg(*)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(287) : 	dlg := Gui("-MaximizeBox -MinimizeBox +LastFound")
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(353) : OnSetcursor(wParam, lParam, uMsg, hWnd)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(391) : MG_Exit(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(405) : MG_IsActive(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(413) : MG_TriggerEnabled(btnName) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(421) : MG_TriggerCount() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(430) : MG_GatherMousePosInfo() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(439) : MG_Abort(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(448) : MG_Cancel() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(457) : MG_Wait(wait:=0) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(466) : MG_Timer(delay:=0) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(475) : MG_Defer() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(484) : MG_While(interval:=20) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(493) : MG_Hold() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(502) : MG_Counter(gesture:="", count:=2) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(510) : MG_PerformDefBehavior(limit:=1) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(518) : MG_CancelDefBehavior() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(526) : MG_IsFirstAction() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(534) : MG_SetTimeout() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(542) : MG_DisableTimeout() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(550) : MG_SaveGesture(bNotCountedAction:=true) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(564) : MG_SetBypass(trigger:="") {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(572) : MG_SetActiveAsTarget() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(587) : MG_ToggleHints(*)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(607) : MG_StartNavi() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(615) : MG_StopNavi(bForce:=true) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(623) : MG_ShowGestureList(*)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(632) : MG_ShowAllGestureList(*)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(641) : MG_HideGestureList()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(656) : MG_StopTrail() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(664) : MG_StartTrail() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(678) : MG_CopyLog(*) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(693) : MG_GetActiveHandles(&hWnd, &hCtrl)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(713) : MG_WinX(hWnd:=0) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(722) : MG_WinY(hWnd:=0) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(731) : MG_WinW(hWnd:=0) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(740) : MG_WinH(hWnd:=0) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(749) : MG_ControlX() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(758) : MG_ControlY() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(767) : MG_ControlW() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(776) : MG_ControlH() {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(786) : MG_HitTest(bControl:=false)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(813) : MG_LvHitTest()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(843) : MG_TvHitTest()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(873) : MG_DuiHitTest()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(901) : 	__New(p:=0, flag:=1) {  /// class IUIABase
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(906) : 	__Delete() {  /// class IUIABase
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(915) : 	ElementFromPoint(x, y) {  /// class IUIAutomation
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(928) : 		get {  /// class IUIAutomationElement, CurrentControlType
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(943) : MG_TreeListHitTest(bLvLabel:=true, bTvLabel:=true)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(967) : MG_CommandLine(pid:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1013) : MG_CIndex()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1032) : MG_DumpWinInfo()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1070) : MG_StrComp(haystack, needle, method:=1)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1101) : MG_GetCursor()
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1119) : MG_CheckCursor(idCursor:=0, mode:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1135) : MG_IsStandardCursor(mode:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1165) : MG_CursorInRect(x, y, width, height, target:=0, origin:=0, mode:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1249) : MG_Click(btnName, mode:="", cnt:="")
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1288) : MG_Move(x:=0, y:=0, origin:=0, bAbs:=false)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1314) : MG_Scroll(x:=0, y:=0, hCtrl:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1322) : 	Loop Abs(x) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1325) : 	Loop Abs(y) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1335) : MG_InstantScroll(stay:=1, ppc_x:=8, ppc_y:=12, hCtrl:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1363) : MG_DragScroll(ppc_x:=8, ppc_y:=12, hCtrl:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1399) : MG_Scroll2(dir, cnt, bPageScroll:=false)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1422) : 	Loop Abs(cnt) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1428) : MG_FindScrollBar(hWnd, dir, rc, cursorX, cursorY)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1431) : 	for hCtrl in WinGetControlsHwnd(hWnd) {
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1484) : MG_DragScroll2(bFollow:=true, bAuto:=false, sensV:=15, sensH:=30)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1527) : MG_SendWheel(dir, counts:=1)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1573) : MG_WinMove(x:="", y:="", w:="", h:="", bRel:=false, hWnd:=0, exArea:="", bAdjust:=false)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1620) : MG_CalcWinPos(basePos, modifier, target, bRelative)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1663) : MG_WinMoveSpecific(pos, mon:=0, bAdjust:=false, ofsX:=0, ofsY:=0, bFull:=false, hWnd:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1670) : 	fn(mon, &rcLeft, &rcTop, &rcRight, &rcBottom)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1736) : MG_GetExtendedWinBorders(hWnd)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1765) : MG_DropFiles(fileList:="", targetWnd:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1787) : MG_FilesToClipboard(fileList, bMove:=false)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1841) : MG_CreateDropFiles(fileList)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1885) : MG_WinActivate(bCtrlFocus:=false, delay:=0)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1894) : MG_WinActivation(bCtrlFocus)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1921) : MG_OperateSameClass(classOpe, incTitle:="", excTitle:="", wndClass:="")
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1928) : MG_OperateSameClassThread(params)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1950) : 		hWnds := WinGetlist("ahk_class " params.class)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1962) : MG_IsOperationTarget(hWnd, incTitle, excTitle)
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(1987) : MG_TileSameClass(dir:="", exL:=0, exT:=0, exR:=0, exB:=0, bAdjust:=true, wndClass:="")
+d:\programs\mousegesturel.ahk\MouseGestureL.ahk(2028) : MG_EndOperation(*)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(22) : 	__New(name:="", title:="") {  /// class ActionCategory
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(28) : 		set {  /// class ActionCategory, Name
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(31) : 		get {  /// class ActionCategory, Name
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(37) : 		set {  /// class ActionCategory, Title
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(40) : 		get {  /// class ActionCategory, Title
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(52) : 	__New(title:="", script:="") {  /// class ActionTemplate
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(58) : 		set {  /// class ActionTemplate, Title
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(61) : 		get {  /// class ActionTemplate, Title
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(67) : 		set {  /// class ActionTemplate, Script
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(70) : 		get {  /// class ActionTemplate, Script
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(86) : ME_InitActionTemplates()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(178) : ME_AddActionCategory(category:="Others", title:="???")
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(195) : ME_AddActionTemplate(category, title, script)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(216) : ME_FinishActionTemplateReg()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(234) : ME_ActionInputDialog(templateStr)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(256) : ME_InputBox(&outputVar, caption, prompt, inputDefault, hOwnerWnd:=0)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(281) : 	dlg.SetFont()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(296) : _OnInputBoxOK(params, guiObj, Info) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(306) : ActKeyStroke() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(317) : ME_KeyInputDlg(&description:="", bAddOptions:=false)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(322) : 	hotkeyCtrl := dlg.Add("Hotkey", "y+10 w200 h20")
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(338) : 		btnEditKey := dlg.Add("Button", "xs yp-3 w80 h20", ME_LngButton018)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(374) : _OnKeyInput(keyCtrls, hk, *) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(381) : _ApplyModKeyCheckBox(keyCtrls, *) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(386) : _OnEditKeyButtonPress(keyCtrls, addCtrls, outObj, guiObj, *)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(400) : _ShowSpecitalKeyMenu(keyCtrls, *)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(406) : 	 	menuKeyList := Menu()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(413) : _OnSpecitalKeyMenuSelect(keyCtrls, keyStr, *) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(419) : _OnKeyOpeChange(editCount, ddlKeyOpe, Info) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(424) : _OnActKeyStrokeOK(keyCtrls, addCtrls, outObj, guiObj, *)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(438) : ME_AddModifierKeyStr(keyCtrls)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(472) : ME_CorrectKeyStr(&keyStr, keyOpe:=-1, keyCnt:=-1)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(533) : ME_CloseIME()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(549) : ActMouseClick()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(572) : 	ddlOpe.OnEvent("Change", _OnClickOpeChange.Bind(editCount))
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(588) : _OnClickOpeChange(editCount, ddlMouseOpe, Info) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(593) : _OnActClickOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(624) : ActSendWheel()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(626) : 	dlg := ME_CreateDialogBox(ME_LngCapt015)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(652) : _OnActSendWheelOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(667) : ActMoveCursor()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(669) : 	dlg := ME_CreateDialogBox(ME_LngCapt016)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(704) : _OnMoveCursorAbsChehck(ddlOrg, guiObj, Info) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(709) : _OnActMoveCursorOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(736) : ActScroll()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(738) : 	dlg := ME_CreateDialogBox(ME_LngCapt017)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(767) : _OnActScrollOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(794) : ActDragScroll()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(803) : 	dlg.Add("Text", "Section x12 y+14 w" width, ME_LngText533)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(839) : _OnActDragScrollOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(856) : ActMoveWindow()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(863) : 	prompt := dlg.Add("Text", "x16 y+6 cBlue", ME_LngText594)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(906) : _OnActMoveWindowOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(939) : ActMoveResizeWindow()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(947) : 	prompt := dlg.Add("Text", "x16 y+6 cBlue", ME_LngText545)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(990) : _OnActMoveResizeWindowOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1016) : ActMinimizeSameClass() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1020) : ActCloseSameClass() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1024) : ActRestoreSameClass() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1029) : ME_OperateSameClassDlg(classOpe)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1043) : 		cbPrevMin := dlg.Add("CheckBox", "x20 y" y, ME_LngCheckBox114)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1071) : _OnActOperateSameClassOK(ctrls, ope, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1091) : ActTileSameClass()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1099) : 	group := dlg.Add("GroupBox", "x12 y+12 w300 h80 Section", ME_LngGroupBox102)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1133) : _OnActTileSameClassOK(ctrls, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1150) : ActFileLaunch() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1153) : ActSoundPlay() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1157) : ME_FileLaunchDlg(mode)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1187) : 		editTarget := dlg.Add("Edit", "x12 y+12 w331")
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1206) : _BrowseLaunchFile(mode, editTarget, editFolder, *)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1221) : _OnActFileLaunchOK(ctrls, mode, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1250) : ActPostMessage() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1253) : ActSendMessage() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1257) : ME_PostMessageDlg(mode)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1259) : 	dlg := ME_CreateDialogBox(ME_LngCapt024)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1286) : _OnActPostMessageOK(ctrls, mode, guiObj, Info)
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1302) : ActToolbarCommand() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1307) : _ButtonIDPickerTimer() {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1311) : _ButtonIDPickerHotkey(*) {
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1320) : _GetTBButtonID()
+d:\programs\mousegesturel.ahk\Components\ME_ActionTemplates.ahk(1340) : 		size  := (A_PtrSize == 8) ? 32 : 20		; struct TBBUTTON (4+4+1+1+(A_PtrSize-2)+A_PtrSize*2)
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(21) : 	__New(nameTarget:="")  /// class TargetInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(36) : 		set {  /// class TargetInfoClass, Name
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(39) : 		get {  /// class TargetInfoClass, Name
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(45) : 		set {  /// class TargetInfoClass, MatchAll
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(48) : 		get {  /// class TargetInfoClass, MatchAll
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(54) : 		set {  /// class TargetInfoClass, DefActionDisabled
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(57) : 		get {  /// class TargetInfoClass, DefActionDisabled
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(63) : 		set {  /// class TargetInfoClass, NoInheritance
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(66) : 		get {  /// class TargetInfoClass, NoInheritance
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(72) : 		set {  /// class TargetInfoClass, IconFileAndIndex
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(81) : 		get {  /// class TargetInfoClass, IconFileAndIndex
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(90) : 		get {  /// class TargetInfoClass, IconFile
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(96) : 		get {  /// class TargetInfoClass, IconIndex
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(102) : 		set {  /// class TargetInfoClass, ImageListIndex
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(105) : 		get {  /// class TargetInfoClass, ImageListIndex
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(110) : 	AddCondition(targetType, targetValue) {  /// class TargetInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(299) : 	__New(nameGesture:="") {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(306) : 		set {  /// class TargetInfoClass, class GestureInfoClass, Name
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(309) : 		get {  /// class TargetInfoClass, class GestureInfoClass, Name
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(314) : 	AddPattern(gestureSequence) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(320) : 	DeletePattern(idx) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(326) : 	UpdatePattern(idx, gestureSequence) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(332) : 	GetPatterns() {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(336) : 	AddTarget(targetName, targetAction) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(383) : 	__New(btnName:="", ahkKey:="", desc:="", type:="", bUserDef:=false) {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(392) : 		set {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, Name
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(395) : 		get {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, Name
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(401) : 		set {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, AhkKey
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(404) : 		get {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, AhkKey
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(410) : 		set {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, Description
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(413) : 		get {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, Description
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(419) : 		set {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, Type
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(422) : 		get {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, Type
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(428) : 		set {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, UserDefined
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(431) : 		get {  /// class TargetInfoClass, class GestureInfoClass, class TriggerClass, UserDefined
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(446) : ME_InitConfigGlobals()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(525) : ME_InitConfigurations()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(539) : _InitConfRecognition()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(580) : _InitConfHints()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(624) : _InitConfTrail()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(646) : _InitConfLog()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(673) : _InitConfOthers()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(706) : ME_LoadIniFile(iniStr:="")  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(723) : ME_LoadIni(iniStr, &tinfSel:="", idxGesSel:=0)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(976) : 						Loop (lvNest - 1) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1027) : ME_SetGlobalConfigVariable(varName, value) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1038) : ME_UpdateOldConfigValue()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1051) : ME_RegisterPresetItems()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1202) : ME_LoadOldUserButtons()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1213) : 			desc := _GetButtonData(A_LoopFilePath, &ahkKey, &type)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1254) : ME_IsTargetTypeName(str)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1263) : ME_RuleExists(tinf, ruleType, ruleValue)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1280) : ME_MakeTargetFullName(tinfParent, nameTarget)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1292) : ME_TargetExists(nameTargetFull) {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1300) : ME_TargetInfoFromName(nameTargetFull)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1318) : ME_TargetInfoFromIndex(idx)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1330) : ME_TargetIndexFromInfo(tinfToSearch)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1346) : ME_FindImageListIcon(iconFile, iconIndex)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1356) : _FindImageListIcon(tinf, iconFile, iconIndex)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1364) : _FindImageListIconFromChildren(tinfParent, iconFile, iconIndex)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1384) : ME_GestureInfoFromIndex(idx)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1396) : ME_TargetsFromGestureIndex(idx)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1407) : ME_GestureIndexFromName(nameGesture)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1423) : ME_GestureIndexFromPattern(gestureSequence)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1427) : 			for pat in ginf.GetPatterns() {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1441) : ME_GestureIndexFromInfo(ginfToSearch)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1463) : ME_ConfigToIni()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1469) : 	iniAll .= ME_AllTargetsToIni()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1481) : ME_CorrectConfigValue()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1504) : ME_GeneralSettingsToIni()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1565) : ME_AllTargetsToIni()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1582) : ME_TargetToIniIncludeChildren(tinf, &iniTargets)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1595) : ME_ChildTargetToIni(tinfParent, &iniTargets)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1610) : ME_TargetToIni(tinf)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1642) : ME_GestureToIni(ginf)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1670) : ME_ConfigToAhk()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1724) : ME_EnumTriggers()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1770) : ME_GeneralSettingsToAhk()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1842) : ME_ConvertDiagonalAngles()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1854) : ME_TargetToAhkIncludeChildren(tinf, &ahkTargets)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1864) : ME_ChildTargetToAhk(tinfParent, &ahkTargets)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1879) : ME_TargetToAhk(tinf)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1937) : ME_GestureToAhk(idxG, ginf)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1948) : 	for idx, pat in ginf.GetPatterns() {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(1965) : 	for idx, target in ginf.GetTargets() {  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2028) : ME_GetTargetFuncName(tinf)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2038) : ME_GetTriggerActivationFuncStr()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2042) : 	ME_IsHookEnabledFuncs := Map()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2069) : ME_GetTriggerStr(&bUseScreenEdge)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2100) : ME_GetTriggerMapStr()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2122) : ME_GetGestureMapStr()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2136) : ME_GetHotkeyStr()  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\ME_ConfigManager.ahk(2165) : ME_ReplaceCR(actScript, mode, indent:=0)  /// class TargetInfoClass, class GestureInfoClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(21) : 	__New(L:=0, T:=0, R:=0, B:=0) {  /// class MG_Rect
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(33) : MG_InitCommonGlobals()
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(69) : MG_Reload(*) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(79) : MG_Edit(*)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(100) : _CheckConfigurationError()
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(118) : _OnErrDlgClipboard(errorMsg, guiObj, Info) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(128) : MG_EditUserExtension(bMG_Edit, editorPath:="")
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(167) : MG_ShowHelp(*)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(187) : MG_CheckConfigFiles()
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(224) : MG_CheckLanguage(bChoose:=false)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(284) : 	dlgLang.Add("Text", "x10 y10", "Choose your language:")
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(299) : _OnLangSelect(params, guiObj, Info) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(306) : MG_ApplyLanguage(langFile, dialog:="")
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(338) : MG_SearchPlugins()
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(372) : MG_CreateFont(fontFace, fontSize, fontWeight:=0, fontQuality:=0)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(400) : 	__New(triggers, fontFace, fontSize, fontWeight:=0, colorRef1:=0, colorRef2:=-1) {  /// class GestureRendererClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(407) : 		this._fontButton	:= MG_CreateFont(fontFace,	  fontSize, fontWeight, 4)  /// class GestureRendererClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(421) : 		set {  /// class GestureRendererClass, Triggers
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(426) : 	GetExtent(hDC, gestureSequence, &w, &h) {  /// class GestureRendererClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(430) : 	Draw(hDC, x, y, gestureSequence, currentPos:=0) {  /// class GestureRendererClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(434) : 	_Rendering(hDC, x, y, gestureSequence, currentPos:=0, bMeasure:=false, &w:=0, &h:=0)  /// class GestureRendererClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(478) : 					strToDraw := Chr(this._arrowCharMap[nextChr])  /// class GestureRendererClass
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(558) : MG_RegisterGuiClose(window, button, callback:="")
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(572) : MG_GuiClose(guiObj, *) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(583) : MG_DoNothing(*) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(591) : MG_HideTrayTip(*)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(605) : MG_IsVisible(wnd) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(614) : Join(&strJoined, strToAdd, delim:="`n") {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(623) : MG_GetAngleThreshold(angle) {
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(631) : MG_CnvVariablesInStr(str)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(648) : MG_CallIfDefined(funcName, params*)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(665) : MG_CallIfUsed(funcName, conditions, params*)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(681) : MG_RunAsUser(launchFile, workDir:="", windowStat:="", bWait:=false)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(701) : MG_CreateProcessAsUser(launchFile, workDir:="", windowStat:="", bWait:=false)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(774) : MG_GetMonitorRect(x, y, rect, bWorkArea:=false)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(800) : MG_ScaleToDPI(size, dpiNew:=0, dpiBase:=0)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(820) : MG_GetDpiFromPoint(x, y, bUpdateGlobal:=false)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(839) : MG_GetDpiFromWindow(hWnd:=0)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(854) : MG_GetExeName(hWnd:=0, bPath:=false)
+d:\programs\mousegesturel.ahk\Components\MG_CommonLib.ahk(868) : 		return bPath ? WinGetProcessPath(hWnd) : exeName
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(11) : 	__New()  /// class RecognitionSettings
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(45) : 	__New(objHints, objTrail, objLog, objEdges)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(112) : 		this._fnDisable := this.Disable.Bind(this)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(146) : 		get {  /// class GestureClass, Enabled
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(152) : 		get {  /// class GestureClass, Active
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(158) : 		get {  /// class GestureClass, TriggerCount
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(164) : 		get {  /// class GestureClass, CurrentGesture
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(170) : 		get {  /// class GestureClass, NowX
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(176) : 		get {  /// class GestureClass, NowY
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(182) : 		get {  /// class GestureClass, PrevX
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(188) : 		get {  /// class GestureClass, PrevY
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(195) : 	Enable()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(209) : 	_EnableTrigger(btnName)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(239) : 	Disable()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(257) : 	_DisableTrigger(btnName)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(280) : 	TriggerEnabled(btnName) {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(284) : 	SetActiveAsTarget()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(299) : 	GatherMousePosInfo(bReuseRecent:=false)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(331) : 	_GetCursorPosWindow(bReuseRecent)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(361) : 	_GetActiveWindowInfo(bReuseRecent, bActiveAsTarget)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(386) : 	_GetActiveWindow(bReuseRecent)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(403) : 	_GetWindowInfo(hWnd, &class, &title, &exe)  /// class GestureClass, class title
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(406) : 			class := WinGetClass(hWnd)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(415) : 			pid := WinGetPID(hWnd)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(450) : 	_HasInputTimedOut() {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(454) : 	TriggerDown(btnName, *)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(475) : 				this.hints.SaveFirstTrigger(this._currentGesture)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(512) : 			this._Check()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(574) : 	_DefBehaviorDisabled(btnName) {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(580) : 	_ReproduceUserOperations(btnName, sendKey)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(594) : 	_WheelRotate(btnName, *)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(638) : 	_Check(gestureString:="")  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(681) : 	_StartRecognition()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(705) : 	_Recognition()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(736) : 			Critical()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(814) : 		bDrawTrail ? this.trail.Draw() : this.trail.Erase()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(822) : 	SendButton(btnName, ahkKey, option:="")  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(840) : 	CheckAbnormalConditions()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(858) : 	_CheckButton(btnName)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(877) : 	IsFirstAction() {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(881) : 	Abort() {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(885) : 	DisableTimeout() {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(889) : 	WaitNext(wait) {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(896) : 	DelayedExecution(delay:=0)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(919) : 	_DelayedExecutionThread()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(933) : 	RepeatedExecution(interval:=20)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(953) : 	_RepeatedExecutionThread()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(967) : 	HoldDownExecution()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(981) : 	_HoldDownExecutionThread()  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(988) : 			this._Check(this._holdDownGesture)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(1000) : 	SetBypass(trigger:="") {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(1005) : 	PerformDefaultBehavior(limit:=1) {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(1012) : 	CancelDefaultBehavior() {  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_GestureClass.ahk(1017) : 	Counter(gesture:="", operation:=2)  /// class GestureClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(11) : 	_MakeTransColorStr(colorStr)  /// class GestureDisplayBase
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(23) : 	_MakeColorRef(colorStr)  /// class GestureDisplayBase
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(33) : 	__New()  /// class HintSettings
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(74) : 	__New()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(140) : 	__Delete() {  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(147) : 	Dispose()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(159) : 		get {  /// class GestureHintClass, Enabled
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(165) : 		set {  /// class GestureHintClass, UserTooltip
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(168) : 		get {  /// class GestureHintClass, UserTooltip
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(175) : 	Enable()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(186) : 	Disable()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(194) : 	IsHintWindow(hWnd) {  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(199) : 	Start(x, y)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(208) : 		SetTimer(this._fnAfterimageTimer, 0)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(242) : 	Reset() {  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(248) : 	SaveFirstTrigger(trigger) {  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(252) : 	PrepareAfterimage(gestureSequence)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(262) : 	StartAfterimage()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(275) : 	_AfterimageTimer()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(281) : 	ToggleGestureList()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(294) : 	ToggleAllGestureList(pos:=2)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(310) : 	HideGestureList()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(324) : 	_CreateHintWindow()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(339) : 	_CreateArrowWindow()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(348) : 		this._arrowColorRef := this._MakeColorRef(this.opt._arrowColor)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(368) : 	_GetTargetMonitorRect(x, y) {  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(372) : 	_Update()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(388) : 	_ShowTooltipHint()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(404) : 	_ShowHints(listOperation:="")  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(469) : 	_DrawSimpleHints(hDC, x, y, gestureSequence)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(495) : 	_DrawListStyleHints(hDC, x, y, currentGesture)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(548) : 		len := StrLen(currentGesture)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(556) : 	_GetActionExtent(hDC, actionTitle, &w:=0, &h:=0)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(566) : 	_DrawAction(hDC, x, y, actionTitle)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(573) : 	_ResizeWindow(hDC, contentsW, contentsH, &x, &y)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(593) : 	_AdjustDisplayPosition(w, h, &x, &y)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(611) : 	_RoundWindow(hDC, w, h, nRadius, colorRefBg, colorRefTrans)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(633) : 	_SetArrowColor()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(667) : 	_ShowArrows()  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(726) : 	_MakeArrowsString(gestureSequence)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(755) : 	_DrawArrowsType1(hDC, arrowString, x, y, colorRefBg)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(770) : 	_DrawArrowsType2(hDC, arrowString, winX, winY, colorRefBg)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(778) : 		fullOfs += MG_ScaleToDPI(this.opt._arrowSpacing)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(817) : 			this._EraseArrows(hDC, colorRefBg)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_HintClass.ahk(826) : 	_EraseArrows(hDC, colorRefBg)  /// class GestureHintClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(12) : 	__New()  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(23) : 	Dispose() {  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(28) : 	Start() {  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(33) : 	Stop() {  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(41) : 	_MonitoringThread()  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(229) : 	_MonitorExists(x, y) {  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(234) : 	_TriggerDownThread() {  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_ScreenEdge.ahk(238) : 	_TriggerUpThread() {  /// class ScrenEdgeClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(15) : 	__New()  /// class TrailSettings
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(29) : 	__New()  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(53) : 	_Initialize()  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(56) : 		this._defColorRef := this._lineColorRef := this._MakeColorRef(this.opt._lineColor)  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(80) : 	_MakeTrailTransColor()  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(95) : 	ShowWindow() {  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(102) : 	HideWindow() {  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(108) : 	IsTrailWindow(hWnd) {  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(114) : 	Reset(x, y, trigger:="")  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(127) : 	Draw()  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(184) : 	Erase()  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(205) : 			hDC := DllCall("GetWindowDC", "Ptr",this._trailWnd.Hwnd, "Ptr")  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(220) : 	Pause() {  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(225) : 	Resume() {  /// class GestureTrailClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(237) : 	__New()  /// class LogSettings
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(256) : 	__New()  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(270) : 	_Initialize()  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(301) : 	Reset() {  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(309) : 	ClearPrevGesture() {  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(315) : 	ResetPrevTime() {  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(321) : 	Update(definedGesture:="")  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_TrailClass.ahk(362) : 	CopyToClipboard() {  /// class GestureLogClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(14) : MG_InitPrevWinActivate() {
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(28) : MG_ActivatePrevWin(timeout:=0, bRestoreMin:=true) {
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(38) : 	__New(excluded)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(50) : 		this._fnActivation := this._Activation.Bind(this)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(72) : 		SetTimer(this._fnCheckNextQueue, 0)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(93) : 		get {  /// class PrevWinActivateClass, Activating
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(98) : 	_WinEventProc(hWinEventHook, iEvent, hWnd, idObject, idChild, dwEventThread, dwmsEventTime)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(113) : 	_StoreActiveWindowHandle(hWnd)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(130) : 	_CheckNextQueue()  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(146) : 	_Activation()  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(171) : 		prevMode := DetectHiddenWindows(true)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(199) : 		DetectHiddenWindows(prevMode)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(212) : 	_IsActivationTarget(hWnd, bIncHidden:=false)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(241) : 	_IsDelphiMinWnd(hWnd)  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Components\MG_WinActivate.ahk(257) : 	_FillActiveHistoryBuffer()  /// class PrevWinActivateClass
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(87) : MG_ArrowColors := Map( "RB", "FF0000"
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(100) : MG_IsDisabled() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(105) : MG_IsTarget1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(110) : MG_IsTarget2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(115) : MG_IsTarget3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(120) : MG_IsTarget4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(125) : MG_IsTarget5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(130) : MG_IsTarget6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(135) : MG_IsTarget7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(140) : MG_IsTarget8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(145) : MG_IsTarget9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(150) : MG_IsTarget10() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(155) : MG_IsTarget11() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(160) : MG_IsTarget12() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(165) : MG_IsTarget13() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(170) : MG_IsTarget14() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(175) : MG_IsTarget15() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(180) : MG_IsTarget16() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(185) : MG_IsTarget17() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(190) : MG_IsTarget18() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(195) : MG_IsTarget19() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(200) : MG_IsTarget20() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(205) : MG_IsTarget21() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(210) : MG_IsTarget22() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(215) : MG_IsTarget23() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(220) : MG_IsTarget24() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(225) : MG_IsTarget25() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(230) : MG_IsTarget26() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(235) : MG_IsTarget27() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(240) : MG_IsTarget28() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(245) : MG_IsTarget29() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(250) : MG_IsTarget30() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(255) : MG_IsTarget31() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(260) : MG_IsTarget32() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(265) : MG_IsTarget33() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(270) : MG_IsTarget34() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(275) : MG_IsTarget35() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(280) : MG_IsTarget36() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(285) : MG_IsTarget37() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(290) : MG_IsTarget38() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(295) : MG_IsTarget39() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(300) : MG_IsTarget40() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(305) : MG_IsTarget41() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(310) : MG_IsTarget42() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(315) : MG_IsTarget43() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(320) : MG_IsTarget44() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(325) : MG_IsTarget45() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(330) : MG_IsTarget46() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(335) : MG_IsTarget47() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(340) : MG_IsTarget48() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(345) : MG_IsTarget49() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(350) : MG_IsTarget50() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(355) : MG_IsTarget51() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(360) : MG_IsTarget52() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(365) : MG_IsTarget53() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(370) : MG_IsTarget54() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(375) : MG_IsTarget55() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(380) : MG_IsTarget56() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(385) : MG_IsTarget57() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(389) : MG_IsExDefault() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(397) : MG_Action1(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(409) : MG_Action1_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(418) : MG_Action2(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(430) : MG_Action2_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(441) : MG_Action3(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(493) : MG_Action3_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(498) : MG_Action3_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(504) : MG_Action3_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(509) : MG_Action3_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(514) : MG_Action3_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(525) : MG_Action3_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(539) : MG_Action3_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(546) : MG_Action3_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(554) : MG_Action3_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(560) : MG_Action3_10() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(565) : MG_Action3_11() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(572) : MG_Action4(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(596) : MG_Action4_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(602) : MG_Action4_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(607) : MG_Action4_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(614) : MG_Action4_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(619) : MG_Action4_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(626) : MG_Action5(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(642) : MG_Action5_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(647) : MG_Action5_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(652) : MG_Action5_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(659) : MG_Action6(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(683) : MG_Action6_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(689) : MG_Action6_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(694) : MG_Action6_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(700) : MG_Action6_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(711) : MG_Action6_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(718) : MG_Action7(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(730) : MG_Action7_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(747) : MG_Action8(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(763) : MG_Action8_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(768) : MG_Action8_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(775) : MG_Action8_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(782) : MG_Action9(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(810) : MG_Action9_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(816) : MG_Action9_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(821) : MG_Action9_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(833) : MG_Action9_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(838) : MG_Action9_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(843) : MG_Action9_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(850) : MG_Action10(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(866) : MG_Action10_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(872) : MG_Action10_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(878) : MG_Action10_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(885) : MG_Action11(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(897) : MG_Action11_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(903) : MG_Action11_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(910) : MG_Action12(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(922) : MG_Action12_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(939) : MG_Action13(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(979) : MG_Action13_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(984) : MG_Action13_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(989) : MG_Action13_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1002) : MG_Action13_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1014) : MG_Action13_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1021) : MG_Action13_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1036) : MG_Action13_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1041) : MG_Action13_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1048) : MG_Action13_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1055) : MG_Action14(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1063) : MG_Action14_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1070) : MG_Action15(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1082) : MG_Action15_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1099) : MG_Action16(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1139) : MG_Action16_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1147) : MG_Action16_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1155) : MG_Action16_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1161) : MG_Action16_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1168) : MG_Action16_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1174) : MG_Action16_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1179) : MG_Action16_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1186) : MG_Action16_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1191) : MG_Action16_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1201) : MG_Action17(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1241) : MG_Action17_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1249) : MG_Action17_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1255) : MG_Action17_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1263) : MG_Action17_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1270) : MG_Action17_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1276) : MG_Action17_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1281) : MG_Action17_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1288) : MG_Action17_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1293) : MG_Action17_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1303) : MG_Action18(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1327) : MG_Action18_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1332) : MG_Action18_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1337) : MG_Action18_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1342) : MG_Action18_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1347) : MG_Action18_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1356) : MG_Action19(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1376) : MG_Action19_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1381) : MG_Action19_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1386) : MG_Action19_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1399) : MG_Action20(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1427) : MG_Action20_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1432) : MG_Action20_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1437) : MG_Action20_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1442) : MG_Action20_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1447) : MG_Action20_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1452) : MG_Action20_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1459) : MG_Action21(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1467) : MG_Action21_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1474) : MG_Action22(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1482) : MG_Action22_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1489) : MG_Action23(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1497) : MG_Action23_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1504) : MG_Action24(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1548) : MG_Action24_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1553) : MG_Action24_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1558) : MG_Action24_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1563) : MG_Action24_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1568) : MG_Action24_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1575) : MG_Action24_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1580) : MG_Action24_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1587) : MG_Action24_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1592) : MG_Action24_10() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1598) : MG_Action24_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1605) : MG_Action25(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1625) : MG_Action25_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1630) : MG_Action25_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1635) : MG_Action25_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1645) : MG_Action25_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1652) : MG_Action26(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1668) : MG_Action26_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1673) : MG_Action26_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1678) : MG_Action26_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1685) : MG_Action27(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1701) : MG_Action27_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1710) : MG_Action27_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1718) : MG_Action28(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1726) : MG_Action28_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1733) : MG_Action29(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1745) : MG_Action29_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1752) : MG_Action30(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1772) : MG_Action30_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1777) : MG_Action30_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1783) : MG_Action30_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1788) : MG_Action30_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1797) : MG_Action31(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1809) : MG_Action31_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1815) : MG_Action31_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1822) : MG_Action32(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1838) : MG_Action32_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1843) : MG_Action32_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1850) : MG_Action33(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1862) : MG_Action33_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1870) : MG_Action34(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1882) : MG_Action34_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1890) : MG_Action35(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1930) : MG_Action35_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1935) : MG_Action35_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1940) : MG_Action35_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1945) : MG_Action35_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1950) : MG_Action35_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1957) : MG_Action35_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1962) : MG_Action35_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1968) : MG_Action35_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1973) : MG_Action35_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1980) : MG_Action36(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(1996) : MG_Action36_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2005) : MG_Action36_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2011) : MG_Action36_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2018) : MG_Action37(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2026) : MG_Action37_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2034) : MG_Action38(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2042) : MG_Action38_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2051) : MG_Action39(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2063) : MG_Action39_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2068) : MG_Action39_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2075) : MG_Action40(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2083) : MG_Action40_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2090) : MG_Action41(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2110) : MG_Action41_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2119) : MG_Action41_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2128) : MG_Action41_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2137) : MG_Action41_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2147) : MG_Action42(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2157) : MG_Action43(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2165) : MG_Action43_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2172) : MG_Action44(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2180) : MG_Action44_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2190) : MG_Action45(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2198) : MG_Action45_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2206) : MG_Action46(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2214) : MG_Action46_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2229) : MG_Action47(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2237) : MG_Action47_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2252) : MG_Action48(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2280) : MG_Action48_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2285) : MG_Action48_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2290) : MG_Action48_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2295) : MG_Action48_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2301) : MG_Action48_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2307) : MG_Action48_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2315) : MG_Action49(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2343) : MG_Action49_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2348) : MG_Action49_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2353) : MG_Action49_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2358) : MG_Action49_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2364) : MG_Action49_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2370) : MG_Action49_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2378) : MG_Action50(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2390) : MG_Action50_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2396) : MG_Action50_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2404) : MG_Action51(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2416) : MG_Action51_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2421) : MG_Action51_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2428) : MG_Action52(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2438) : MG_Action53(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2448) : MG_Action54(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2500) : MG_Action54_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2509) : MG_Action54_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2515) : MG_Action54_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2521) : MG_Action54_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2526) : MG_Action54_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2534) : MG_Action54_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2539) : MG_Action54_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2545) : MG_Action54_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2550) : MG_Action54_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2556) : MG_Action54_10() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2562) : MG_Action54_11() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2569) : MG_Action55(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2621) : MG_Action55_1() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2630) : MG_Action55_2() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2637) : MG_Action55_3() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2643) : MG_Action55_4() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2648) : MG_Action55_5() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2656) : MG_Action55_6() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2661) : MG_Action55_7() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2668) : MG_Action55_8() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2673) : MG_Action55_9() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2679) : MG_Action55_10() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2686) : MG_Action55_11() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2693) : MG_Action56(bExecute:=true) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2701) : MG_Action56_Default() {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2711) : MG_IsHookEnabled_RB(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2716) : MG_IsHookEnabled_MB(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2721) : MG_IsHookEnabled_X1B(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2726) : MG_IsHookEnabled_X2B(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2731) : MG_IsHookEnabled_WU(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2736) : MG_IsHookEnabled_WD(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2741) : MG_IsHookEnabled_CRB(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2746) : MG_IsHookEnabled_CtrlLB(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2751) : MG_IsHookEnabled_ShiftLB(*) {
+d:\programs\mousegesturel.ahk\Config\MG_GestureDefinitions.ahk(2756) : MG_IsHookEnabled_LB(*) {
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(47) : MGUser_WinActivate(bCtrl:=false, delay:=0)
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(60) : MGUser_CloseWindow()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(78) : MGUser_TaskSwitchEnd()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(89) : MGUser_OpenInProgram()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(126) : MGUser_OpenInHidemaru()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(155) : MGUser_CreateSticky()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(159) : 	hWnds := WinGetList("ahk_class ZhornStickyNoteShadow")
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(174) : MGUser_CompareColor(colComp, Variation:=0)
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(184) : MGUser_MinimizeAllWindows()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(198) : MGUser_HmEmptyTrash()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(224) : MGUser_ShowTrayWindow()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(242) : _HideTrayTimer(*)
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(255) : MGUser_ToggleClockFormat()
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(283) : MG_PostInit() {
+d:\programs\mousegesturel.ahk\Config\MG_UserExtension.ahk(293) : ME_PostInit() {
+d:\programs\mousegesturel.ahk\Original\MG_Config.ahk(1) : MG_IsDisable(){
+d:\programs\mousegesturel.ahk\Original\MG_Config.ahk(3) : If(FileExist(A_ScriptDir . "\MouseGesture.ini")){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(427) : Gui,Add,Button,x+4 gExit,ƒLƒƒƒ“ƒZƒ‹(&C)
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(602) : TargetMove(from,to){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(613) : TargetSwap(a,b){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(680) : ShowTargets(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(708) : 	LV_Delete()
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(771) : RuleSwap(target,a,b){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(776) : RuleMove(target,from,to){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(806) : ClearRule(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(892) : AddCustomTemplateSub(submenu,title,name){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(965) : GestureMove(from,to){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(977) : GestureSwap(a,b){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1039) : 	LV_Delete()
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1085) : GesturePatternSwap(g,a,b){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1240) : ActionSwap(g,a,b){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1245) : ActionMove(g,from,to){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1272) : ClearAction(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1314) : AddActionTemplate(title,script){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1393) : 		lpTB:=DllCall("VirtualAllocEx",UInt,hProc,UInt,0,UInt,20,UInt,0x1000,UInt,0x4,UInt)
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1425) : ShowConfig(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1432) : GetConfig(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1435) : reset(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1444) : loadIniFile(fn){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1535) : TargetIndexOf(name){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1544) : GestureIndexOf(name){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1554) : DefVal(val,def){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1557) : IndexOf(ByRef list,value,delim="`n"){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1566) : Join(ByRef list,value,delim="`n"){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1577) : saveIniFile(fn){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1579) : ToIni(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1589) : ConfigToIni(){
+d:\programs\mousegesturel.ahk\Original\MG_Edit.ahk(1599) : TargetToIni(idx){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(108) : MG_CreateExNavi(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(137) : 	RegExMatch(MG_Gesture,"[DLRU12346789]*$",$)
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(195) : MG_DestroyExNavi(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(302) : MG_WinX(hwnd=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(308) : MG_WinY(hwnd=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(314) : MG_WinW(hwnd=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(320) : MG_WinH(hwnd=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(326) : MG_CIndex(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(344) : MG_ControlX(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(349) : MG_ControlY(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(354) : MG_ControlW(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(359) : MG_ControlH(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(365) : MG_DumpWinInfo(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(395) : MG_ExePath(pid=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(409) : MG_HitTest(c=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(429) : MG_LvHitTest(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(450) : MG_TvHitTest(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(470) : MG_TreeListHitTest(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(474) : MG_GetCursor(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(490) : MG_CommandLine(pid=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(509) : MG_Abort(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(513) : MG_Cancel(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(516) : MG_Wait(ms=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(521) : MG_Send(btn,mode=""){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(533) : MG_Move(x=-1,y=-1){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(548) : MG_Scroll(x=0,y=0,hctl=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(558) : MG_InstantScroll(stay=1,ppc_x=8,ppc_y=12,hctl=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(626) : MG_FilesToClipboard(fns="",isMove=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(663) : MG_Timer(ms=0){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(686) : MG_Defer(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(791) : MG_GetFocus(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(798) : MG_GetMousePosInfo(){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(820) : MG_TriggerDown(name){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(856) : MG_TriggerUp(name){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(881) : MG_ButtonPress(name){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(907) : MG_Check(g=""){
+d:\programs\mousegesturel.ahk\Original\MouseGesture.ahk(936) : MG_Gesture(trigger){
+d:\programs\mousegesturel.ahk\Original\MG_ScreenEdge\MG_ScreenEdge.ahk(6) : MG_Edge_Monitor_Set(on=1){
+d:\programs\mousegesturel.ahk\Plugins\RestartResidentToolsl.ahk(13) : RRT_RestartResidentToolsl(*)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(39) : RF_Init()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(62) : RF_GetFolderList()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(64) : 	hWnds := WinGetList("ahk_class CabinetWClass")
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(71) : RF_EventProc(hWinEventHook, iEvent, hWnd, idObject, idChild, dwEventThread, dwmsEventTime)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(91) : RF_EventOperation(iEvent, hWnd)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(103) : RF_CheckNextQueue()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(121) : RF_StoreExistingFolder(hWnd)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(169) : RF_CLSIDFromString(guid) {
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(177) : RF_AddToExistingList(hWnd, pidl)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(194) : RF_SaveClosedFolder(hWnd)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(220) : RF_Restore(idx:=0)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(244) : RF_ShowMenu()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(249) : 	menuClosed := Menu()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(281) : RF_OnMenuSelect(itemName, itemPos, menuObj)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(286) : 		Try FileDelete(RF_GetHistoryFilePath())
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(297) : RF_GetDisplayNameFromIDL(pidl)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(312) : RF_GetPathFromIDL(pidl)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(321) : RF_IsSameIdl(pidl1, pidl2)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(329) : RF_GetIdlLength(pidl)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(350) : RF_AllocIdl(cb)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(359) : RF_FreeIdl(pidl)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(366) : RF_GetHistoryFilePath() {
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(370) : RF_LoadHistory()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(412) : RF_SaveHistory()
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(425) : 		len := RF_GetIdlLength(pidl)
+d:\programs\mousegesturel.ahk\Plugins\RestoreFolders.ahk(437) : RF_Exit(*)
+d:\programs\mousegesturel.ahk\Plugins\RunCLaunch.ahk(14) : RCA_RunClAdmin(*) {
+d:\programs\mousegesturel.ahk\Plugins\RunCLaunch.ahk(18) : RCA_RunClDebug(*) {
+d:\programs\mousegesturel.ahk\Tools\KillMGL.ahk(12) : KillMGL()
