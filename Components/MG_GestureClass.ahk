@@ -290,6 +290,22 @@ class GestureClass
 		this._GetWindowExtraInfo(MG_HWNDA, &MG_PID, &MG_WStyle, &MG_ExWStyle)
 	}
 
+	GetActiveHandles(&hWnd, &hCtrl)
+	{
+		static sizeofGUITHREADINFO := 4*2 + A_PtrSize*6 + 4*4
+			 , hwndActive := 4*2
+			 , hwndFocus := 4*2 + A_PtrSize
+
+		gtinf := Buffer(sizeofGUITHREADINFO, 0)
+		NumPut("UInt", sizeofGUITHREADINFO, gtinf)	; cbSize
+
+		hWnd := hCtrl := 0
+		if (DllCall("GetGUIThreadInfo", "UInt",0, "Ptr",gtinf.Ptr, "Int")) {
+			hWnd := NumGet(gtinf, hwndActive, "Ptr")
+			hCtrl := NumGet(gtinf, hwndFocus, "Ptr")
+		}
+	}
+
 	; bReuseRecent : true when called by a trigger handler right after its HotIf
 	;				 function has gathered the information for the same event.
 	;				 Cursor and active window information are cached independently.
@@ -388,7 +404,7 @@ class GestureClass
 		global
 		local hWnd, hCtl
 
-		MG_GetActiveHandles(&hWnd, &hCtl)
+		this.GetActiveHandles(&hWnd, &hCtl)
 		if (bReuseRecent && (A_TickCount - this._activeCacheTick) < 100) {
 			if (hWnd==this._activeCacheWnd && hCtl==this._activeCacheCtl) {
 				return false

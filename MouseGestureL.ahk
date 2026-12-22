@@ -573,6 +573,15 @@ MG_SetActiveAsTarget() {
 	MG.SetActiveAsTarget()
 }
 
+;-------------------------------------------------------------------------------
+; Get the handles of the active window and the focused control
+;														Implemented by lukewarm
+;														Modified by Pyonkichi
+;-------------------------------------------------------------------------------
+MG_GetActiveHandles(&hWnd, &hCtrl) {
+	MG.GetActiveHandles(&hWnd, &hCtrl)
+}
+
 
 ;-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 ;
@@ -685,27 +694,6 @@ MG_CopyLog(*) {
 ;	Target information acquisition functions
 ;
 ;-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-;-------------------------------------------------------------------------------
-; Get the handles of the active window and the focused control
-;														Implemented by lukewarm
-;														Modified by Pyonkichi
-;-------------------------------------------------------------------------------
-MG_GetActiveHandles(&hWnd, &hCtrl)
-{
-	static sizeofGUITHREADINFO := 4*2 + A_PtrSize*6 + 4*4
-		 , hwndActive := 4*2
-		 , hwndFocus := 4*2 + A_PtrSize
-
-	gtinf := Buffer(sizeofGUITHREADINFO, 0)
-	NumPut("UInt", sizeofGUITHREADINFO, gtinf)	; cbSize
-
-	hWnd := hCtrl := 0
-	if (DllCall("GetGUIThreadInfo", "UInt",0, "Ptr",gtinf.Ptr, "Int")) {
-		hWnd := NumGet(gtinf, hwndActive, "Ptr")
-		hCtrl := NumGet(gtinf, hwndFocus, "Ptr")
-	}
-}
-
 ;-------------------------------------------------------------------------------
 ; Get the X-coordinate of the target window
 ;														Implemented by lukewarm
