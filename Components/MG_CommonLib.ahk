@@ -34,7 +34,7 @@ MG_InitCommonGlobals()
 {
 	global
 
-	MG_Version			:= 2.00
+	MG_Version			:= 2.01
 	MG_Language			:= ""
 	MG_HWND				:= 0
 	MG_ScreenDPI		:= A_ScreenDPI

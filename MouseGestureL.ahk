@@ -289,7 +289,7 @@ MG_ShowAboutDlg(*)
 	dlg.Add("Picture", "w48 h-1", MG_IconFilePath)
 
 	dlg.SetFont("S12")
-	header := dlg.Add("Text", "x+10 yp+4 Section", "MouseGestureL.ahk Version " . MG_Version)
+	header := dlg.Add("Text", "x+10 yp+4 Section", "MouseGestureL.ahk Version " . Format("{:0.2f}", MG_Version))
 	dlg.SetFont()
 
 	dlg.Add("Text", "xs+8 y+6", "[ AutoHotkey Version " . A_AhkVersion . " ]")
